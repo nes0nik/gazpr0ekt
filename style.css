@@ -3917,3 +3917,9 @@ footer .footer-brand .logo-block img  {
         display:none;
     }
 }
+
+.flame {
+    width: 25px;
+    height: 25px;
+    object-fit: contain;
+}
