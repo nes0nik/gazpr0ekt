@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="ru">
+ <head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1" name="viewport"/>
+  <title>
+   Администрирование — ГазПроект
+  </title>
+  <link href="./style.css" rel="stylesheet"/>
+ </head>
+ <body>
+  <main class="admin-wrap">
+   <section class="admin-panel admin-login" id="loginBox">
+    <h1>
+     Вход администратора
+    </h1>
+    <label for="adminEmail">
+     Email
+    </label>
+    <input autocomplete="username" id="adminEmail" type="email"/>
+    <label for="adminPassword">
+     Пароль
+    </label>
+    <input autocomplete="current-password" id="adminPassword" type="password"/>
+    <button id="loginButton" type="button">
+     Войти
+    </button>
+    <p class="gp-error" id="loginError" role="alert">
+    </p>
+   </section>
+   <section class="admin-panel" hidden="" id="adminPanel">
+    <div class="admin-heading">
+     <div>
+      <h1>
+       Админ-панель ГазПроект
+      </h1>
+      <p class="admin-subtitle" id="adminUser">
+      </p>
+     </div>
+     <div class="admin-actions">
+      <a href="index.html">
+       Открыть сайт
+      </a>
+      <button class="neutral" id="logoutButton" type="button">
+       Выйти
+      </button>
+     </div>
+    </div>
+    <div class="admin-tabs" role="tablist">
+     <button class="active" data-section="reviews">
+      Отзывы
+      <span id="count-reviews">
+       0
+      </span>
+     </button>
+     <button data-section="questions">
+      Вопросы
+      <span id="count-questions">
+       0
+      </span>
+     </button>
+     <button data-section="leads">
+      Заявки
+      <span id="count-leads">
+       0
+      </span>
+     </button>
+     <button data-section="orders">
+      Заказы
+      <span id="count-orders">
+       0
+      </span>
+     </button>
+    </div>
+    <div id="adminNotice" role="status">
+    </div>
+    <div aria-live="polite" id="adminRecords">
+    </div>
+   </section>
+  </main>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2">
+  </script>
+  <script src="config.js">
+  </script>
+  <script>
+   'use strict';
+const cfg=window.GAZPROEKT_CONFIG;const sb=window.supabase.createClient(cfg.SUPABASE_URL,cfg.SUPABASE_ANON_KEY);let section='reviews';
+const $=id=>document.getElementById(id);const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function notice(t,isError=false){$('adminNotice').textContent=t;$('adminNotice').className=isError?'gp-error':'gp-success';}
+async function checkOperator(){const {data:{user}}=await sb.auth.getUser();if(!user)return false;const {data,error}=await sb.from('operators').select('user_id').eq('user_id',user.id).maybeSingle();if(error||!data)return false;$('adminUser').textContent=user.email;return true;}
+async function login(){ $('loginError').textContent='';const {error}=await sb.auth.signInWithPassword({email:$('adminEmail').value.trim(),password:$('adminPassword').value});if(error){$('loginError').textContent='Не удалось войти: '+error.message;return;}if(!await checkOperator()){await sb.auth.signOut();$('loginError').textContent='У этого аккаунта нет прав администратора. Добавьте его в таблицу operators.';return;}showPanel();}
+async function showPanel(){ $('loginBox').hidden=true;$('adminPanel').hidden=false;await render();}
+async function render(){const box=$('adminRecords');box.textContent='Загрузка…';const tables={reviews:{table:'reviews',title:r=>`${r.author} · ${r.rating}/5`,body:r=>r.review_text,statuses:['На проверке','Опубликован','Отклонён'],date:'created_at'},questions:{table:'questions',title:r=>r.name,body:r=>`Телефон: ${r.phone}\nВопрос: ${r.question}`,statuses:['Новый','В обработке','Обработан'],date:'created_at'},leads:{table:'leads',title:r=>r.name,body:r=>`Телефон: ${r.phone}\nEmail: ${r.email||'—'}\nОборудование: ${r.equipment||'—'}\nЗадача: ${r.task||'—'}\nКомментарий: ${r.comment||'—'}`,statuses:['Новая','В обработке','Обработана'],date:'created_at'},orders:{table:'orders',title:r=>`${r.product_name} · ${r.quantity} шт.`,body:r=>`Клиент: ${r.customer_name}\nТелефон: ${r.phone}\nКомментарий: ${r.comment||'—'}\nСумма: ${r.product_price||0} × ${r.quantity}`,statuses:['Новая заявка','Ожидает звонка','Заказ подтверждён','В обработке','Выполнен','Отменён'],date:'created_at'}};const c=tables[section];const {data,error}=await sb.from(c.table).select('*').order(c.date,{ascending:false});if(error){box.textContent='Ошибка загрузки: '+error.message;return;}const rows=data||[];$('count-'+section).textContent=rows.length;if(!rows.length){box.textContent='Записей пока нет.';return;}box.innerHTML=rows.map(r=>`<article class="admin-row"><h3>${esc(c.title(r))}</h3><time class="admin-review-date">${r.created_at?new Date(r.created_at).toLocaleString('ru-RU'):''}</time><p class="admin-review-text">${esc(c.body(r))}</p><label>Статус: <select data-status-id="${esc(r.id)}">${c.statuses.map(s=>`<option ${r.status===s?'selected':''}>${esc(s)}</option>`).join('')}</select></label><div class="admin-actions">${section==='reviews' && r.status!=='Опубликован' ? '<button class="publish-review" data-publish-id="'+esc(r.id)+'" type="button">Опубликовать на сайте</button>' : ''}<button class="delete" data-delete-id="${esc(r.id)}" type="button">Удалить</button></div></article>`).join('');}
+$('loginButton').addEventListener('click',login);$('adminPassword').addEventListener('keydown',e=>{if(e.key==='Enter')login();});$('logoutButton').addEventListener('click',async()=>{await sb.auth.signOut();location.reload();});document.querySelectorAll('[data-section]').forEach(b=>b.addEventListener('click',()=>{section=b.dataset.section;document.querySelectorAll('[data-section]').forEach(x=>x.classList.toggle('active',x===b));render();}));
+$('adminRecords').addEventListener('change',async e=>{const id=e.target.dataset.statusId;if(!id)return;const table={reviews:'reviews',questions:'questions',leads:'leads',orders:'orders'}[section];const {error}=await sb.from(table).update({status:e.target.value}).eq('id',id);if(error)notice('Не удалось изменить статус: '+error.message,true);else notice('Статус обновлён.');});
+$('adminRecords').addEventListener('click',async e=>{const publishId=e.target.dataset.publishId;if(publishId){const {error}=await sb.from('reviews').update({status:'Опубликован'}).eq('id',publishId);if(error)notice('Не удалось опубликовать отзыв: '+error.message,true);else{notice('Отзыв опубликован на сайте.');render();}return;}const id=e.target.dataset.deleteId;if(!id)return;if(!confirm('Удалить запись без возможности восстановления?'))return;const table={reviews:'reviews',questions:'questions',leads:'leads',orders:'orders'}[section];const {error}=await sb.from(table).delete().eq('id',id);if(error)notice('Не удалось удалить: '+error.message,true);else{notice('Запись удалена.');render();}});
+(async()=>{if(await checkOperator())showPanel();})();
+  </script>
+ </body>
+</html>
