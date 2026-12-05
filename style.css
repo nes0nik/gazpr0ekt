@@ -3918,8 +3918,9 @@ footer .footer-brand .logo-block img  {
     }
 }
 
-.flame {
-    width: 25px;
-    height: 25px;
+.review-rating img {
+    width: 25px !important;
+    height: 25px !important;
     object-fit: contain;
+    display: block;
 }
