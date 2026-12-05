@@ -385,7 +385,11 @@ document.addEventListener('DOMContentLoaded', async () => {
         const flame = document.createElement('img');
         flame.src = './images/flame.png';
         flame.alt = '';
-        flame.className = i < Number(review.rating) ? 'active' : '';
+        flame.className = i < Number(review.rating)
+    ? 'flame'
+    : 'flame empty';
+    ? 'flame'
+    : 'flame empty';
         rating.append(flame);
     } const meta = document.createElement('div'); meta.className = 'review-meta'; const author = document.createElement('span'); author.className = 'review-author'; author.textContent = review.author || 'Пользователь'; const date = document.createElement('span'); date.className = 'review-date'; date.textContent = review.created_at ? new Date(review.created_at).toLocaleDateString('ru-RU') : ''; meta.append(author, date); header.append(rating, meta); const text = document.createElement('div'); text.className = 'review-text'; text.textContent = review.review_text || ''; card.append(header, text); slider.append(card); });
 });
