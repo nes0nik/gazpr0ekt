@@ -385,9 +385,7 @@ document.addEventListener('DOMContentLoaded', async () => {
         const flame = document.createElement('img');
         flame.src = './images/flame.png';
         flame.alt = '';
-        flame.className = i < Number(review.rating)
-    ? 'flame'
-    : 'flame empty';
+flame.className = i < Number(review.rating)
     ? 'flame'
     : 'flame empty';
         rating.append(flame);
