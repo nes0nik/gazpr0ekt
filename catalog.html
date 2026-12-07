@@ -67,11 +67,7 @@
       Проекты
      </a>
     </nav>
-    <!-- ПРАВАЯ ЧАСТЬ: Кнопка Вход -->
     <div class="header-right1">
-     <a class="btn-login" href="./profile.html">
-      Вход
-     </a>
      <a class="btn-login1" href="./index.html">
       На главную
      </a>
@@ -726,11 +722,11 @@
     <form class="gp-form" id="orderForm">
      <label>
       Ваше имя
-      <input maxlength="80" name="customer_name" required="" type="text"/>
+      <input maxlength="80" name="customer_name" required="" type="text" placeholder="Иван"/>
      </label>
      <label>
       Телефон
-      <input maxlength="30" name="phone" placeholder="+7 ..." required="" type="tel"/>
+      <input maxlength="30" name="phone" placeholder="+7 (___) ___-__-__" required="" type="tel"/>
      </label>
      <label>
       Количество
@@ -738,20 +734,23 @@
      </label>
      <label>
       Комментарий
-      <textarea maxlength="1000" name="comment" placeholder="Дополнительная информация (необязательно)" rows="3"></textarea>
+      <textarea maxlength="1000" name="comment" placeholder="Дополнительная информация" rows="3"></textarea>
      </label>
-     <label class="gp-order-consent">
-      <input name="personal_consent" required="" type="checkbox"/>
-      Согласен(на) на обработку персональных данных —
-      <a href="consent.html" rel="noopener" target="_blank">
-       Согласие
-      </a>
-      ; ознакомлен(а) с
-      <a href="privacy.html" rel="noopener" target="_blank">
-       Политикой конфиденциальности
-      </a>
-      .
-     </label>
+     
+     <label class="review-consent3">
+    <input id="reviewPersonalConsent" required type="checkbox">
+
+    <span>
+        Я ознакомлен(а) с
+        <a href="./privacy.html" rel="noopener" target="_blank">
+            политикой конфиденциальности
+        </a>
+        и даю
+        <a href="./consent.html" rel="noopener" target="_blank">
+            согласие на обработку персональных данных
+        </a>.
+    </span>
+</label>
      <p class="gp-message" id="orderMessage" role="status">
      </p>
      <button class="product-btn" type="submit">

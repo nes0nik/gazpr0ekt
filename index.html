@@ -69,14 +69,13 @@
       Проекты
      </a>
     </nav>
-    <!-- ПРАВАЯ ЧАСТЬ: Кнопка Вход -->
    </div>
   </header>
   <!-- HERO -->
   <section class="hero">
    <div class="container hero-content">
     <h1>
-     ГазПроект — поставка газового
+     ГазПроект - поставка газового
      <br/>
      оборудования для дома и бизнеса
     </h1>
@@ -129,10 +128,7 @@
     <div class="about-image">
      <img alt="medal" class="medal" src="./images/medal.svg"/>
      <div class="about-photo-grid">
-      <img alt="Команда и работа" src="./images/we1.png"/>
-      <img alt="Оборудование на объекте" src="./images/we2.png"/>
-      <img alt="Выполненный объект" src="./images/we3.png"/>
-      <img alt="Инженерный проект" src="./images/we4.png"/>
+      <img alt="Команда и работа" src="./images/we.png"/>
      </div>
     </div>
    </div>
@@ -764,11 +760,8 @@
   <section class="documents" id="documents">
    <div class="container">
     <h2>
-     Документация и сертификаты
+     Документы
     </h2>
-    <p class="documents-intro">
-     Ссылки ведут на официальные библиотеки производителей. Наличие сертификатов и разрешений самой компании «ГазПроект» подтверждается только документами, предоставленными компанией.
-    </p>
     <div class="documents-list documents-list--official">
      <a class="doc-item" href="https://baxi.ru/upload/iblock/dff/c05nyadmulj4zzk3bpi3nn9qotj3kpn5/Eco-Four-kotly-_-instruktsiya.pdf" rel="noopener" target="_blank">
       <span class="doc-icon">
@@ -850,10 +843,22 @@
        Открыть ↗
       </span>
      </a>
+     <a class="doc-item" href="https://www.eac.gov.ru/" rel="noopener" target="_blank">
+      <span class="doc-icon"><img alt="" src="./images/doc.png"/></span>
+      <span class="doc-info"><strong>Нормативные документы ЕАЭС</strong><span>Технические регламенты и требования к оборудованию</span></span>
+      <span class="doc-open">Открыть ↗</span>
+     </a>
+     <a class="doc-item" href="https://docs.cntd.ru/" rel="noopener" target="_blank">
+      <span class="doc-icon"><img alt="" src="./images/doc.png"/></span>
+      <span class="doc-info"><strong>Нормативная документация</strong><span>Стандарты и технические требования</span></span>
+      <span class="doc-open">Открыть ↗</span>
+     </a>
+     <a class="doc-item" href="https://www.gost.ru/" rel="noopener" target="_blank">
+      <span class="doc-icon"><img alt="" src="./images/doc.png"/></span>
+      <span class="doc-info"><strong>Документы Росстандарта</strong><span>Информация о стандартах и сертификации</span></span>
+      <span class="doc-open">Открыть ↗</span>
+     </a>
     </div>
-    <p class="documents-note">
-     Документы на конкретные модели газорегуляторных пунктов, фильтров, регуляторов, клапанов и счётчиков зависят от производителя и маркировки изделия. Запросите паспорт по точной модели у менеджера.
-    </p>
    </div>
   </section>
   <!-- REVIEWS -->
@@ -1106,8 +1111,11 @@
      </div>
      <input class="review-author-input" id="reviewAuthor" placeholder="Ваше имя" required="" type="text"/>
      <textarea id="reviewText" placeholder="Напишите ваш отзыв..." required="" rows="5"></textarea>
-     <input id="formCheckbox" required="" type="checkbox"/>
+     <label class="review-photo-label" for="reviewPhotosInput">Добавить фотографии (до 3, JPG/PNG/WebP, до 5 МБ каждая)</label>
+     <input id="reviewPhotosInput" class="review-photos-input" type="file" accept="image/jpeg,image/png,image/webp" multiple/>
+     <div id="reviewPhotoPreview" class="review-photo-preview" aria-live="polite"></div>
      <span>
+         <input id="reviewPersonalConsent" required="" type="checkbox"/>
       Я ознакомлен(а) с
       <a href="./privacy.html" rel="noopener" target="_blank">
        политикой конфиденциальности

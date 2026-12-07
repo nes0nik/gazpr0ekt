@@ -99,14 +99,37 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     });
     // ================= FAQ АККОРДЕОН =================
-    document.querySelectorAll('.faq-item').forEach(item => {
-        item.addEventListener('click', () => {
-            const wasActive = item.classList.contains('active');
-            document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('active'));
-            if (!wasActive)
+    // Делегирование событий надёжно работает и для элементов, добавленных позже.
+    const faqList = document.querySelector('.faq-list');
+    if (faqList) {
+        faqList.addEventListener('click', (event) => {
+            const question = event.target.closest('.faq-question');
+            if (!question || !faqList.contains(question)) return;
+            const item = question.closest('.faq-item');
+            if (!item) return;
+            const opening = !item.classList.contains('active');
+            faqList.querySelectorAll('.faq-item.active').forEach((openItem) => {
+                openItem.classList.remove('active');
+                const openQuestion = openItem.querySelector('.faq-question');
+                if (openQuestion) openQuestion.setAttribute('aria-expanded', 'false');
+            });
+            if (opening) {
                 item.classList.add('active');
+                question.setAttribute('aria-expanded', 'true');
+            }
         });
-    });
+        faqList.querySelectorAll('.faq-question').forEach((question) => {
+            question.setAttribute('role', 'button');
+            question.setAttribute('tabindex', '0');
+            question.setAttribute('aria-expanded', question.closest('.faq-item')?.classList.contains('active') ? 'true' : 'false');
+            question.addEventListener('keydown', (event) => {
+                if (event.key === 'Enter' || event.key === ' ') {
+                    event.preventDefault();
+                    question.click();
+                }
+            });
+        });
+    }
     // ================= ПЛАВНЫЙ СКРОЛЛ =================
     document.querySelectorAll('a[href^="#"]').forEach(anchor => {
         anchor.addEventListener('click', function (e) {
@@ -155,11 +178,37 @@ document.addEventListener('DOMContentLoaded', () => {
         });
         starsSelect.querySelectorAll('button[data-value]').forEach(item => { const active = Number(item.dataset.value) === 1; item.classList.toggle('selected', active); item.setAttribute('aria-pressed', String(active)); });
     }
+    const reviewPhotosInput = document.getElementById('reviewPhotosInput');
+    const reviewPhotoPreview = document.getElementById('reviewPhotoPreview');
+    if (reviewPhotosInput && reviewPhotoPreview) {
+        reviewPhotosInput.addEventListener('change', () => {
+            reviewPhotoPreview.replaceChildren();
+            const files = Array.from(reviewPhotosInput.files || []);
+            if (files.length > 3) {
+                alert('Можно прикрепить не более 3 фотографий.');
+                reviewPhotosInput.value = '';
+                return;
+            }
+            for (const file of files) {
+                if (!['image/jpeg', 'image/png', 'image/webp'].includes(file.type) || file.size > 5 * 1024 * 1024) {
+                    alert('Выберите JPG, PNG или WebP размером не более 5 МБ каждый.');
+                    reviewPhotosInput.value = '';
+                    reviewPhotoPreview.replaceChildren();
+                    return;
+                }
+                const img = document.createElement('img');
+                img.alt = 'Предпросмотр фотографии';
+                img.src = URL.createObjectURL(file);
+                reviewPhotoPreview.append(img);
+            }
+        });
+    }
     window.submitReview = async function () {
         const author = document.getElementById('reviewAuthor')?.value.trim();
         const text = document.getElementById('reviewText')?.value.trim();
         const consent = document.getElementById('reviewPersonalConsent')?.checked;
         const status = document.getElementById('reviewSubmitStatus');
+        const files = Array.from(reviewPhotosInput?.files || []);
         if (!author || !text) {
             alert('Укажите имя и напишите отзыв.');
             return;
@@ -168,32 +217,41 @@ document.addEventListener('DOMContentLoaded', () => {
             alert('Необходимо согласие на обработку персональных данных.');
             return;
         }
+        if (files.length > 3 || files.some(file => !['image/jpeg', 'image/png', 'image/webp'].includes(file.type) || file.size > 5 * 1024 * 1024)) {
+            alert('Можно прикрепить до 3 фотографий JPG, PNG или WebP размером до 5 МБ каждая.');
+            return;
+        }
         const client = window.gpClient;
         if (!client) {
             alert('Не удалось подключиться к базе данных. Проверьте config.js и интернет-соединение.');
             return;
         }
         const button = document.querySelector('.review-submit-button');
-        if (button) {
-            button.disabled = true;
-            button.textContent = 'Отправляем…';
-        }
-        const { error } = await client.from('reviews').insert({ author, review_text: text, rating: selectedReviewRating, status: 'На проверке' });
-        if (button) {
-            button.disabled = false;
-            button.textContent = 'Отправить отзыв';
-        }
-        if (error) {
-            alert('Не удалось отправить отзыв: ' + error.message);
+        if (button) { button.disabled = true; button.textContent = 'Отправляем…'; }
+        const uploadedPaths = [];
+        try {
+            for (const file of files) {
+                const ext = file.type === 'image/png' ? 'png' : file.type === 'image/webp' ? 'webp' : 'jpg';
+                const path = `${crypto.randomUUID()}.${ext}`;
+                const { error: uploadError } = await client.storage.from('review-photos').upload(path, file, { contentType: file.type, upsert: false });
+                if (uploadError) throw uploadError;
+                uploadedPaths.push(path);
+            }
+            const { error } = await client.from('reviews').insert({ author, review_text: text, rating: selectedReviewRating, status: 'На проверке', photo_paths: uploadedPaths });
+            if (error) throw error;
+        } catch (error) {
+            if (uploadedPaths.length) await client.storage.from('review-photos').remove(uploadedPaths);
+            alert('Не удалось отправить отзыв: ' + (error.message || error));
+            if (button) { button.disabled = false; button.textContent = 'Отправить отзыв'; }
             return;
         }
-        if (status) {
-            status.hidden = false;
-            status.textContent = 'Спасибо! Отзыв отправлен на проверку.';
-        }
+        if (button) { button.disabled = false; button.textContent = 'Отправить отзыв'; }
+        if (status) { status.hidden = false; status.textContent = 'Спасибо! Отзыв отправлен на проверку.'; }
         document.getElementById('reviewAuthor').value = '';
         document.getElementById('reviewText').value = '';
         document.getElementById('reviewPersonalConsent').checked = false;
+        if (reviewPhotosInput) reviewPhotosInput.value = '';
+        if (reviewPhotoPreview) reviewPhotoPreview.replaceChildren();
     };
     window.closeReviewModal = function () {
         document.getElementById('reviewModal').classList.remove('show');
@@ -345,6 +403,9 @@ async function submitFaqForm() {
     form.hidden = true;
     document.getElementById('faqSuccess')?.classList.add('show');
 }
+window.submitForm = submitForm;
+window.submitFaqForm = submitFaqForm;
+
 function openModal(src) {
     const modal = document.getElementById('modal');
     const body = document.getElementById('modalBody');
@@ -374,20 +435,70 @@ document.addEventListener("DOMContentLoaded", () => {
 document.addEventListener('DOMContentLoaded', async () => {
     const slider = document.getElementById('reviewsSlider');
     const client = window.gpClient;
-    if (!slider || !client)
-        return;
-    const { data, error } = await client.from('reviews').select('author,review_text,rating,created_at').eq('status', 'Опубликован').order('created_at', { ascending: false });
+    if (!slider || !client) return;
+
+    const { data, error } = await client
+        .from('reviews')
+        .select('author,review_text,rating,created_at,photo_paths')
+        .eq('status', 'Опубликован')
+        .order('created_at', { ascending: false });
+
     if (error) {
         console.warn('Отзывы не загружены:', error.message);
         return;
     }
-    (data || []).forEach(review => { const card = document.createElement('article'); card.className = 'review-card review-card-user'; const header = document.createElement('div'); header.className = 'review-header'; const rating = document.createElement('div'); rating.className = 'review-rating'; rating.dataset.rating = String(review.rating); for (let i = 0; i < 5; i++) {
-        const flame = document.createElement('img');
-        flame.src = './images/flame.png';
-        flame.alt = '';
-flame.className = i < Number(review.rating)
-    ? 'flame'
-    : 'flame empty';
-        rating.append(flame);
-    } const meta = document.createElement('div'); meta.className = 'review-meta'; const author = document.createElement('span'); author.className = 'review-author'; author.textContent = review.author || 'Пользователь'; const date = document.createElement('span'); date.className = 'review-date'; date.textContent = review.created_at ? new Date(review.created_at).toLocaleDateString('ru-RU') : ''; meta.append(author, date); header.append(rating, meta); const text = document.createElement('div'); text.className = 'review-text'; text.textContent = review.review_text || ''; card.append(header, text); slider.append(card); });
+
+    (data || []).forEach(async review => {
+        const card = document.createElement('article');
+        card.className = 'review-card';
+
+        const header = document.createElement('div');
+        header.className = 'review-header';
+
+        const rating = document.createElement('div');
+        rating.className = 'review-rating';
+        rating.dataset.rating = String(review.rating);
+        const score = Math.max(0, Math.min(5, Number(review.rating) || 0));
+        for (let i = 0; i < 5; i++) {
+            const flame = document.createElement('img');
+            flame.src = i < score ? './images/flame.png' : './images/flame2.png';
+            flame.alt = i < score ? 'Огонь' : 'Пусто';
+            flame.className = i < score ? 'flame' : 'flame empty';
+            rating.append(flame);
+        }
+
+        const meta = document.createElement('div');
+        const author = document.createElement('span');
+        author.className = 'review-author';
+        author.textContent = review.author || 'Пользователь';
+        const date = document.createElement('span');
+        date.className = 'review-date';
+        date.textContent = review.created_at
+            ? new Date(review.created_at).toLocaleDateString('ru-RU')
+            : '';
+        meta.append(author, date);
+        header.append(rating, meta);
+
+        const text = document.createElement('div');
+        text.className = 'review-text';
+        text.textContent = review.review_text || '';
+        card.append(header, text);
+        const paths = Array.isArray(review.photo_paths) ? review.photo_paths : [];
+        if (paths.length) {
+            const photos = document.createElement('div');
+            photos.className = 'review-photos';
+            for (const path of paths.slice(0, 3)) {
+                const { data: signed, error: signedError } = await client.storage.from('review-photos').createSignedUrl(path, 60 * 60);
+                if (signedError || !signed?.signedUrl) continue;
+                const image = document.createElement('img');
+                image.src = signed.signedUrl;
+                image.alt = 'Фотография к отзыву';
+                image.loading = 'lazy';
+                image.addEventListener('click', () => window.openModal(image.src));
+                photos.append(image);
+            }
+            if (photos.childElementCount) card.append(photos);
+        }
+        slider.append(card);
+    });
 });

@@ -257,8 +257,8 @@
     // Retain original homepage interactions (service selector, FAQ, image modal, review modal).
     document.querySelectorAll('.service-item').forEach(item => item.addEventListener('click', () => { document.querySelectorAll('.service-item').forEach(i => i.classList.remove('active')); item.classList.add('active'); const img = $('#serviceImage'); const files = ['./images/usl1.png', './images/usl2.png', './images/usl3.png', './images/usl4.png']; if (img)
         img.src = files[Number(item.dataset.service) || 0]; }));
-    document.querySelectorAll('.faq-item').forEach(item => item.addEventListener('click', () => { const was = item.classList.contains('active'); document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('active')); if (!was)
-        item.classList.add('active'); }));
+    // FAQ interaction is handled once in script.js via delegated click handling.
+    // Do not attach a second item-level handler: it would toggle the item twice.
     window.openDoc = name => alert('Файл документации «' + name + '» нужно добавить в папку docs.');
     window.openModal = src => { const modal = $('#modal'), body = $('#modalBody'); if (!modal || !body)
         return; body.innerHTML = ''; const img = document.createElement('img'); img.src = src; img.style.maxWidth = '100%'; body.appendChild(img); modal.classList.add('show'); };
