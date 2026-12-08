@@ -1159,7 +1159,6 @@ header  {
 }
 .documents h2 {
     position: relative;
-    left: 193px;
     margin-bottom: 60px;
 }
 .container-doc {
@@ -1305,6 +1304,7 @@ header  {
 .review-photos  {
     display: flex;
     gap: 10px;
+    margin-bottom: 15px;
     margin-top: auto;
     padding-top: 10px;
 }
@@ -1388,6 +1388,58 @@ header  {
 #reviewText:focus  {
     outline: none;
     border-color: #1B285C;
+}
+
+/* Блок превью для загруженных фото в отзыве */
+#reviewPhotoPreview {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 20px; /* Тот самый отступ, который ты ищешь */
+    width: 100%;
+}
+
+/* Стили для кастомной кнопки выбора файла */
+.file-upload-wrapper {
+    margin: 10px 0 15px 0;
+}
+
+.file-upload-row {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-top: 8px;
+}
+
+.custom-file-btn {
+    display: inline-block;
+    color: #fff;
+    border: 2px solid #E97400;
+    padding: 5px 10px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 200;
+    cursor: pointer;
+    transition: background 0.3s;
+    font-family: 'Manrope', sans-serif;
+    text-align: center;
+}
+
+.custom-file-btn:hover {
+    background: #E97400;
+}
+
+.file-upload-text {
+    font-size: 13px;
+    color: #999;
+}
+
+#reviewPhotoPreview {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 20px;
+    width: 100%;
 }
 /* ================= FOOTER ================= */
 footer  {
@@ -4595,7 +4647,7 @@ textarea {
 /* ===== Исправления адаптива документов и внутренних страниц ===== */
 .documents-list.documents-list--official {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 30px 60px;
+    gap: 30px 200px;
 }
 .documents-list--official .doc-item {
     min-width: 0;
@@ -4605,7 +4657,10 @@ textarea {
 }
 .documents-list--official .doc-icon { width: 66px; flex: 0 0 66px; }
 .documents-list--official .doc-info { min-width: 0; display: flex; flex-direction: column; gap: 4px; }
-.documents-list--official .doc-info strong { font-weight: 400; }
+.documents-list--official .doc-info strong { font-weight: 400; font-size: 20px; }
+.documents-list--official .doc-info span{
+    font-weight: 200; font-size: 16px;
+}
 .documents-list--official .doc-open { display: none; }
 .documents { background-image: none !important; }
 .projects-page-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; }
@@ -4819,4 +4874,142 @@ textarea {
     .header-right1 .btn-login1 {
         margin-right: auto;
     }
+}
+
+
+/* ================= СТИЛИ ДЛЯ МОДАЛЬНОГО ОКНА ЗАКАЗА ================= */
+/* Переопределяем стили gp-modal под дизайн сайта (как окно отзыва) */
+
+#orderModal {
+    background: rgba(27, 40, 92, 0.8); /* Тёмный полупрозрачный фон */
+    padding: 20px;
+}
+
+#orderModal .gp-modal__box {
+    background: #1B285C; /* Тёмно-синий фон */
+    padding: 34px;
+    border-radius: 15px;
+    max-width: 560px;
+    width: 100%;
+    box-sizing: border-box;
+    color: #fff;
+    position: relative;
+}
+
+/* Заголовок */
+#orderModal .gp-modal__box h2 {
+    color: #fff;
+    text-align: center;
+    margin-bottom: 15px;
+    font-family: 'Manrope', sans-serif;
+    font-weight: 600;
+    font-size: 24px;
+}
+
+/* Название товара */
+#orderModal .gp-modal__product {
+    color: #E97400;
+    text-align: center;
+    font-weight: 600;
+    margin-bottom: 25px;
+    font-size: 18px;
+}
+
+/* Кнопка закрытия */
+#orderModal .gp-modal__close {
+    color: #fff;
+    font-size: 28px;
+    right: 20px;
+    top: 15px;
+    opacity: 0.8;
+}
+
+#orderModal .gp-modal__close:hover {
+    opacity: 1;
+}
+
+/* Подписи к полям (label) */
+#orderModal .gp-form label {
+    color: #fff;
+    display: block;
+    margin-bottom: 5px;
+    font-size: 20px;
+    font-family: 'Manrope', sans-serif;
+    font-weight: 400;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+/* Поля ввода */
+#orderModal .gp-form input,
+#orderModal .gp-form textarea {
+    width: 100%;
+    box-sizing: border-box;
+    border: 1px solid #ccc;
+    border-radius: 10px;
+    background: #fff;
+    color: #333;
+    padding: 13px 15px;
+    font: 16px 'Manrope', sans-serif;
+
+    outline: none;
+}
+
+#orderModal .gp-form input:focus,
+#orderModal .gp-form textarea:focus {
+    border-color: #E97400;
+}
+
+/* Чекбокс */
+#orderModal .gp-form .review-consent3 {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    color: #fff;
+    font-size: 16px;
+    line-height: 1.5;
+    margin: 15px 0 20px;
+    cursor: pointer;
+    text-align: left;
+
+}
+
+#orderModal .gp-form .review-consent3 input {
+    width: 18px;
+    height: 18px;
+    margin-top: 3px;
+    flex-shrink: 0;
+    cursor: pointer;
+    margin-bottom: 0; /* Убираем отступ для чекбокса */
+}
+
+#orderModal .gp-form .review-consent3 a {
+    color: #fff;
+    text-decoration: underline;
+}
+
+/* Кнопка отправки */
+#orderModal .gp-form .product-btn {
+    background: #E97400;
+    color: #fff;
+    border: none;
+    border-radius: 10px;
+    padding: 14px 32px;
+    font: 600 16px 'Manrope', sans-serif;
+    cursor: pointer;
+    transition: background 0.3s;
+    width: 100%;
+    margin-top: 10px;
+}
+
+#orderModal .gp-form .product-btn:hover {
+    background: #d16500;
+}
+
+/* Сообщение об ошибке или статусе */
+#orderModal .gp-message {
+    color: #ffd2c7;
+    text-align: center;
+
 }
