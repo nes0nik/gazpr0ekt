@@ -81,12 +81,7 @@ document.addEventListener('DOMContentLoaded', () => {
         updateHeaderUI();
     };
 
-    // ================= БЛОК 2: ЗАЩИТА СТРАНИЦЫ ПРОФИЛЯ =================
-    // Если пользователь не нажал "Войти", его перекинет с profile.html на главную.
-    if (window.location.pathname.includes('profile.html') && !isLoggedIn) {
-        alert('Для доступа в личный кабинет необходимо войти.');
-        window.location.href = 'index.html';
-    }
+
 
     // ================= БЛОК 3: СЛАЙДЕР УСЛУГ (РАБОТАЕТ) =================
     // Меняет картинку справа при клике на пункт списка услуг.
@@ -266,29 +261,7 @@ document.addEventListener('DOMContentLoaded', () => {
         document.getElementById('reviewModal').classList.remove('show');
     };
 
-    // ================= БЛОК 8: ДОБАВЛЕНИЕ В КОРЗИНУ (УСТАРЕВШИЙ) =================
-    // Этот код остался от старой версии. Сейчас заказы идут через модалку в каталоге (openOrderModal).
-    window.addToCart = function (btn) {
-        if (!isLoggedIn) {
-            if (authModal) authModal.classList.add('show');
-        } else {
-            const card = btn.closest('.product-card');
-            const name = card.querySelector('.product-name').textContent;
-            const price = parseInt(card.querySelector('.product-price').textContent.replace(/\D/g, ''));
-            const img = card.querySelector('.product-image img').src;
-            let cart = JSON.parse(localStorage.getItem('cart')) || [];
-            cart.push({ name: name, price: price, image: img });
-            localStorage.setItem('cart', JSON.stringify(cart));
-            updateHeaderUI();
-            let originalText = btn.textContent;
-            btn.textContent = '✓ В корзине';
-            btn.style.background = '#2e9e5b';
-            setTimeout(() => {
-                btn.textContent = originalText;
-                btn.style.background = '';
-            }, 2000);
-        }
-    };
+    
 
     // ================= БЛОК 9: ФИЛЬТРЫ И СОРТИРОВКА КАТАЛОГА (РАБОТАЕТ) =================
     // Фильтрация по чекбоксам и сортировка по цене/названию.
@@ -501,3 +474,8 @@ document.addEventListener('DOMContentLoaded', async () => {
         slider.append(card);
     });
 });
+
+
+function openDoc(filename) {
+    window.open('./documents/' + filename, '_blank');
+}

@@ -130,55 +130,35 @@
         if (!client) msg(message, showSetup(), 'gp-error');
     }
 
-    // ================= 4. КАТАЛОГ: ФИЛЬТРЫ, СОРТИРОВКА И МОДАЛКА ЗАКАЗА =================
+    // ================= 4. КАТАЛОГ: ФИЛЬТРАЦИЯ И ЗАКАЗ =================
     const grid = $('#productsGrid');
-    let selectedProduct = null; // Храним карточку товара, на который кликнули
+    let selectedProduct = null;
 
     if (grid) {
         const cards = [...grid.querySelectorAll('.product-card')];
+        const categoryButtons = [...document.querySelectorAll('.catalog-category-btn')];
 
-        // Функция применения фильтров и сортировки
-        function apply() {
-            const q = ($('#searchInput')?.value || '').toLowerCase().trim();
-            const cats = [...document.querySelectorAll('.filter-cat:checked')].map(x => x.value);
-            const powers = [...document.querySelectorAll('.filter-power:checked')].map(x => x.value);
-            const visible = [];
-            
-            cards.forEach(c => { 
-                const ok = (!q || (c.dataset.name || '').includes(q)) && 
-                           (!cats.length || cats.includes(c.dataset.category)) && 
-                           (!powers.length || powers.includes(c.dataset.power)); 
-                c.style.display = ok ? 'flex' : 'none'; 
-                if (ok) visible.push(c); 
+        // Фильтрация карточек по выбранной категории.
+        function applyCategoryFilter(category = 'all') {
+            cards.forEach(card => {
+                const isVisible = category === 'all' || card.dataset.category === category;
+                card.hidden = !isVisible;
             });
-            
-            const sort = $('#sortSelect')?.value;
-            if (sort === 'cheap' || sort === 'expensive') {
-                visible.sort((a, b) => { 
-                    const pa = Number(a.querySelector('.product-price').textContent.replace(/\D/g, '')), 
-                          pb = Number(b.querySelector('.product-price').textContent.replace(/\D/g, '')); 
-                    return sort === 'cheap' ? pa - pb : pb - pa; 
-                });
-            }
-            if (sort === 'name') {
-                visible.sort((a, b) => (a.dataset.name || '').localeCompare(b.dataset.name || '', 'ru'));
-            }
-            visible.forEach(c => grid.appendChild(c));
-            
-            const h = $('.catalog-header h2');
-            if (h) h.textContent = 'Найдено товаров: ' + visible.length;
+
+            categoryButtons.forEach(button => {
+                const isActive = button.dataset.filter === category;
+                button.classList.toggle('active', isActive);
+                button.setAttribute('aria-pressed', String(isActive));
+            });
         }
 
-        $('#applyFiltersBtn')?.addEventListener('click', apply);
-        $('#sortSelect')?.addEventListener('change', apply);
-        $('#searchInput')?.addEventListener('input', apply);
-        $('#resetFiltersBtn')?.addEventListener('click', () => { 
-            $('#searchInput').value = ''; 
-            document.querySelectorAll('.filter-cat,.filter-power').forEach(x => x.checked = false); 
-            $('#sortSelect').value = 'popular'; 
-            apply(); 
+        categoryButtons.forEach(button => {
+            button.addEventListener('click', () => {
+                applyCategoryFilter(button.dataset.filter || 'all');
+            });
         });
-        apply();
+
+        applyCategoryFilter('all');
 
         // ОТКРЫТИЕ МОДАЛЬНОГО ОКНА ЗАКАЗА
         window.openOrderModal = async (btn) => {

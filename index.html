@@ -1,1341 +1,931 @@
 <!DOCTYPE html>
 <html lang="ru">
-    <head>
-        <meta charset="utf-8"/>
-        <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-        <title>
-            ГазПроект — поставка газового оборудования и инженерные услуги
-        </title>
-        <link href="style.css" rel="stylesheet"/>
-        <link rel="icon" type="favicon" href="./images/fav.jpg">
-    </head>
-    <body>
-        <header>
-            <div class="container header-inner">
-                <div class="header-left">
-                    <div class="logo-block">
-                        <a href="index.html">
-                            <img alt="Логотип" src="images/logo.svg" width="74px"/>
-                        </a>
-                    </div>
-                    <div class="header-contacts">
-                        <a href="tel:+79000000000">
-                            +7 900 000-00-00
-                        </a>
-                    </div>
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>ГазПроект — поставка газового оборудования и инженерные услуги</title>
+    <link href="style.css" rel="stylesheet"/>
+    <link rel="icon" type="favicon" href="./images/fav.jpg">
+</head>
+<body>
+
+    <!-- ================= HEADER ================= -->
+    <header>
+        <div class="container header-inner">
+            
+            <div class="header-left">
+                <div class="logo-block">
+                    <a href="index.html">
+                        <img alt="Логотип" src="images/logo.svg" width="74px"/>
+                    </a>
                 </div>
-                <nav class="header-nav">
-                    <details class="home-menu">
-                        <summary>
-                            На главной
-                        </summary>
-                        <div class="home-menu__dropdown">
-                            <a href="index.html#about">
-                                О компании
-                            </a>
-                            <a href="index.html#history">
-                                История компании
-                            </a>
-                            <a href="index.html#products">
-                                Каталог на главной
-                            </a>
-                            <a href="index.html#services">
-                                Услуги и работы
-                            </a>
-                            <a href="index.html#projects">
-                                Выполненные проекты
-                            </a>
-                            <a href="index.html#form">
-                                Подбор оборудования
-                            </a>
-                            <a href="index.html#faq">
-                                Вопросы и ответы
-                            </a>
-                            <a href="index.html#reviews">
-                                Отзывы
-                            </a>
-                            <a href="index.html#contacts">
-                                Контакты
-                            </a>
-                        </div>
-                    </details>
-                    <a href="catalog.html">
-                        Каталог
-                    </a>
-                    <a href="projects.html">
-                        Проекты
-                    </a>
-                </nav>
+                <div class="header-contacts">
+                    <a href="tel:+79000000000">+7 900 000-00-00</a>
+                </div>
             </div>
-        </header>
-        <section class="hero">
-            <div class="container hero-content">
-                <h1>
-                    ГазПроект - поставка газового 
-                    <br/>
-                    оборудования для дома и бизнеса
-                </h1>
+
+      
+            <nav class="header-nav">
+                <details class="home-menu">
+                    <summary>На главной</summary>
+                    <div class="home-menu__dropdown">
+                        <a href="index.html#about">О компании</a>
+                        <a href="index.html#history">История компании</a>
+                        <a href="index.html#products">Каталог на главной</a>
+                        <a href="index.html#services">Услуги и работы</a>
+                        <a href="index.html#projects">Выполненные проекты</a>
+                        <a href="index.html#form">Подбор оборудования</a>
+                        <a href="index.html#faq">Вопросы и ответы</a>
+                        <a href="index.html#documents">Документы</a>
+                        <a href="index.html#reviews">Отзывы</a>
+                        <a href="index.html#contacts">Контакты</a>
+                    </div>
+                </details>
+                <a href="catalog.html">Каталог</a>
+                <a href="projects.html">Проекты</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- ================= HERO ================= -->
+    <section class="hero">
+        <div class="container hero-content">
+            <h1>ГазПроект - поставка газового <br/>оборудования для дома и бизнеса</h1>
+            <p>
+                Подбираем и поставляем оборудование ведущих брендов. Проектируем, монтируем и обслуживаем системы
+                <br/>
+                для дома и бизнеса.
+            </p>
+            <div class="hero-buttons">
+                <button class="btn-primary" onclick="window.location.href='catalog.html'">Перейти в каталог</button>
+                <button class="btn-secondary" onclick="document.getElementById('form').scrollIntoView({behavior:'smooth'})">Задать вопрос</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= PARTNERS ================= -->
+    <section class="partners">
+        <div class="partners-track" id="partnersTrack">
+            <!-- БЛОК 1 -->
+            <div class="partners-group">
+                <img alt="Bosch" class="partner-logo" src="./images/bosh.png" width="80px"/>
+                <img alt="Baxi" class="partner-logo" src="./images/baxi.png" width="80px"/>
+                <img alt="Vaillant" class="partner-logo" src="./images/vaillant.png" width="80px"/>
+                <img alt="Ferroli" class="partner-logo" src="./images/ferr.png" width="80px"/>
+                <img alt="Navien" class="partner-logo" src="./images/Navien .png" width="80px"/>
+            </div>
+        </div>
+    </section>
+
+    <section class="about" id="about">
+        <div class="container about-grid">
+            <div class="about-content">
+                <h2>О компании</h2>
                 <p>
-                    Подбираем и поставляем оборудование ведущих брендов. Проектируем, монтируем и обслуживаем системы
-                    
-                    <br/>
-                    для дома и бизнеса.
+                    «ГазПроект» — поставщик газового оборудования ведущих производителей и партнёр по инженерным работам. Подбираем решения для частных домов, котельных, торговых сетей и промышленных объектов, организуем поставку и сопровождаем проект.
                 </p>
-                <div class="hero-buttons">
-                    <button class="btn-primary" onclick="window.location.href='catalog.html'">
-                        Перейти в каталог
-                    </button>
-                    <button class="btn-secondary" onclick="document.getElementById('form').scrollIntoView({behavior:'smooth'})">
-                        Задать вопрос
-                    </button>
+                <br/>
+                <p>
+                    Мы помогаем на всех этапах: проектирование, подбор оборудования, шеф-монтаж, пусконаладка и сервис.
+                </p>
+                <br/>
+                <p>
+                    Мы работаем напрямую с заводами-производителями, что позволяет нам гарантировать подлинность продукции и предлагать конкурентные цены. Наши инженеры берут на себя все технические вопросы: от первичного расчёта мощности до сдачи объекта газовой службе. Мы несём полную ответственность за качество монтажных работ, даже если само оборудование произведено нашим партнёром. Клиент получает одно окно для решения всех задач и уверенность в том, что его объект находится под контролем профессионалов.
+                </p>
+            </div>
+            <div class="about-image">
+                <img alt="medal" class="medal" src="./images/medal.svg"/>
+                <div class="about-photo-grid">
+                    <img alt="Команда и работа" src="./images/we.png"/>
                 </div>
             </div>
-        </section>
-        <section class="partners">
-            <div class="partners-track" id="partnersTrack">
-                <div class="partners-group">
-                    <img alt="Bosch" class="partner-logo" src="./images/bosh.png" width="80px"/>
-                    <img alt="Baxi" class="partner-logo" src="./images/baxi.png" width="80px"/>
-                    <img alt="Vaillant" class="partner-logo" src="./images/vaillant.png" width="80px"/>
-                    <img alt="Ferroli" class="partner-logo" src="./images/ferr.png" width="80px"/>
-                    <img alt="Navien" class="partner-logo" src="./images/Navien .png" width="80px"/>
-                </div>
-            </div>
-        </section>
-        <section class="about" id="about">
-            <div class="container about-grid">
-                <div class="about-content">
-                    <h2>
-                        О компании
-                    </h2>
-                    <p>
-                        «ГазПроект» — поставщик газового оборудования ведущих производителей и партнёр по инженерным работам. Подбираем решения для частных домов, котельных, торговых сетей и промышленных объектов, организуем поставку и сопровождаем проект.
-                    </p>
-                    <br/>
-                    <p>
-                        Мы помогаем на всех этапах: проектирование, подбор оборудования, шеф-монтаж, пусконаладка и сервис.
-                    </p>
-                    <br/>
-                    <p>
-                        Мы работаем напрямую с заводами-производителями, что позволяет нам гарантировать подлинность продукции и предлагать конкурентные цены. Наши инженеры берут на себя все технические вопросы: от первичного расчёта мощности до сдачи объекта газовой службе. Мы несём полную ответственность за качество монтажных работ, даже если само оборудование произведено нашим партнёром. Клиент получает одно окно для решения всех задач и уверенность в том, что его объект находится под контролем профессионалов.
-                    </p>
-                </div>
-                <div class="about-image">
-                    <img alt="medal" class="medal" src="./images/medal.svg"/>
-                    <div class="about-photo-grid">
-                        <img alt="Команда и работа" src="./images/we.png"/>
+        </div>
+    </section>
+
+    <!-- ================= HISTORY ================= -->
+    <section class="history" id="history">
+        <div class="timeline-pipe-full">
+            <div class="timeline-pipe-inner"></div>
+        </div>
+        <div class="container">
+            <h2>История нашей компании</h2>
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="timeline-info">
+                        <div class="timeline-year">2013</div>
+                        <div class="timeline-desc">Запуск первого<br/>офиса</div>
+                    </div>
+                    <div class="valve">
+                        <img alt="Основание" class="valve-base" src="./images/valve.png"/>
+                        <div class="valve-wheel"></div>
                     </div>
                 </div>
-            </div>
-        </section>
-        <section class="history" id="history">
-            <div class="timeline-pipe-full">
-                <div class="timeline-pipe-inner">
+
+                <div class="timeline-item">
+                    <div class="timeline-info">
+                        <div class="timeline-year">2016</div>
+                        <div class="timeline-desc">Прямые контракты<br/>с заводами</div>
+                    </div>
+                    <div class="valve">
+                        <img alt="Основание" class="valve-base" src="./images/valve.png"/>
+                        <div class="valve-wheel"></div>
+                    </div>
                 </div>
-            </div>
-            <div class="container">
-                <h2>
-                    История нашей компании
-                </h2>
-                <div class="timeline">
-                    <div class="timeline-item">
-                        <div class="timeline-info">
-                            <div class="timeline-year">
-                                2013
-                            </div>
-                            <div class="timeline-desc">
-                                Запуск первого
-                                <br/>
-                                офиса
-                            </div>
-                        </div>
-                        <div class="valve">
-                            <img alt="Основание" class="valve-base" src="./images/valve.png"/>
-                            <div class="valve-wheel">
-                            </div>
-                        </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-info">
+                        <div class="timeline-year">2019</div>
+                        <div class="timeline-desc">Свой склад<br/>в Вологде</div>
                     </div>
-                    <div class="timeline-item">
-                        <div class="timeline-info">
-                            <div class="timeline-year">
-                                2016
-                            </div>
-                            <div class="timeline-desc">
-                                Прямые контракты
-                                <br/>
-                                с заводами
-                            </div>
-                        </div>
-                        <div class="valve">
-                            <img alt="Основание" class="valve-base" src="./images/valve.png"/>
-                            <div class="valve-wheel">
-                            </div>
-                        </div>
+                    <div class="valve">
+                        <img alt="Основание" class="valve-base" src="./images/valve.png"/>
+                        <div class="valve-wheel"></div>
                     </div>
-                    <div class="timeline-item">
-                        <div class="timeline-info">
-                            <div class="timeline-year">
-                                2019
-                            </div>
-                            <div class="timeline-desc">
-                                Свой склад
-                                <br/>
-                                в Вологде
-                            </div>
-                        </div>
-                        <div class="valve">
-                            <img alt="Основание" class="valve-base" src="./images/valve.png"/>
-                            <div class="valve-wheel">
-                            </div>
-                        </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-info">
+                        <div class="timeline-year">2022</div>
+                        <div class="timeline-desc">Запуск сервисного<br/>центра</div>
                     </div>
-                    <div class="timeline-item">
-                        <div class="timeline-info">
-                            <div class="timeline-year">
-                                2022
-                            </div>
-                            <div class="timeline-desc">
-                                Запуск сервисного
-                                <br/>
-                                центра
-                            </div>
-                        </div>
-                        <div class="valve">
-                            <img alt="Основание" class="valve-base" src="./images/valve.png"/>
-                            <div class="valve-wheel">
-                            </div>
-                        </div>
+                    <div class="valve">
+                        <img alt="Основание" class="valve-base" src="./images/valve.png"/>
+                        <div class="valve-wheel"></div>
                     </div>
-                    <div class="timeline-item">
-                        <div class="timeline-info">
-                            <div class="timeline-year">
-                                2026
-                            </div>
-                            <div class="timeline-desc">
-                                Более 850
-                                <br/>
-                                объектов
-                            </div>
-                        </div>
-                        <div class="valve">
-                            <img alt="Основание" class="valve-base" src="./images/valve.png"/>
-                            <div class="valve-wheel">
-                            </div>
-                        </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-info">
+                        <div class="timeline-year">2026</div>
+                        <div class="timeline-desc">Более 850<br/>объектов</div>
+                    </div>
+                    <div class="valve">
+                        <img alt="Основание" class="valve-base" src="./images/valve.png"/>
+                        <div class="valve-wheel"></div>
                     </div>
                 </div>
             </div>
-        </section>
-        <section class="products" id="products">
-            <div class="container">
-                <div class="products-header">
-                    <h2>
-                        Популярное оборудование
-                    </h2>
-                    <a class="catalog-link" href="./catalog.html">
-                        Смотреть каталог →
-                    </a>
+        </div>
+    </section>
+
+    <!-- ================= PRODUCTS ================= -->
+    <section class="products" id="products">
+        <div class="container">
+            <div class="products-header">
+                <h2>Популярное оборудование</h2>
+                <a class="catalog-link" href="./catalog.html">Смотреть каталог →</a>
+            </div>
+            <div class="products-grid">
+                <!-- 1 -->
+                <div class="product-card">
+                    <div class="product-image">
+                        <img alt="" src="./images/card5.png"/>
+                    </div>
+                    <div class="product-name">Котлы газовые</div>
+                    <div class="product-desc">12–100 кВт · настенные и напольные</div>
+                    <div class="product-price">От 45 000 ₽</div>
+                    <a class="product-btn" href="catalog.html?category=boiler">Перейти в раздел</a>
                 </div>
-                <div class="products-grid">
-                    <div class="product-card">
-                        <div class="product-image">
-                            <img alt="" src="./images/card5.png"/>
-                        </div>
-                        <div class="product-name">
-                            Котлы газовые
-                        </div>
-                        <div class="product-desc">
-                            12–100 кВт · настенные и напольные
-                        </div>
-                        <div class="product-price">
-                            От 45 000 ₽
-                        </div>
-                        <a class="product-btn" href="catalog.html?category=boiler">
-                            Перейти в раздел
-                        </a>
+                <!-- 2 -->
+                <div class="product-card">
+                    <div class="product-image">
+                        <img alt="" src="./images/card8.png"/>
                     </div>
-                    <div class="product-card">
-                        <div class="product-image">
-                            <img alt="" src="./images/card8.png"/>
-                        </div>
-                        <div class="product-name">
-                            Колонки газовые
-                        </div>
-                        <div class="product-desc">
-                            10–20 л/мин · проточные
-                        </div>
-                        <div class="product-price">
-                            От 12 000 ₽
-                        </div>
-                        <a class="product-btn" href="catalog.html?category=column">
-                            Перейти в раздел
-                        </a>
+                    <div class="product-name">Колонки газовые</div>
+                    <div class="product-desc">10–20 л/мин · проточные</div>
+                    <div class="product-price">От 12 000 ₽</div>
+                    <a class="product-btn" href="catalog.html?category=column">Перейти в раздел</a>
+                </div>
+                <!-- 3 -->
+                <div class="product-card">
+                    <div class="product-image">
+                        <img alt="" src="./images/card10.png"/>
                     </div>
-                    <div class="product-card">
-                        <div class="product-image">
-                            <img alt="" src="./images/card10.png"/>
-                        </div>
-                        <div class="product-name">
-                            Плиты газовые
-                        </div>
-                        <div class="product-desc">
-                            2–6 конфорок · бытовые и профессиональные
-                        </div>
-                        <div class="product-price">
-                            От 15 000 ₽
-                        </div>
-                        <a class="product-btn" href="catalog.html?category=stove">
-                            Перейти в раздел
-                        </a>
+                    <div class="product-name">Плиты газовые</div>
+                    <div class="product-desc">2–6 конфорок · бытовые и профессиональные</div>
+                    <div class="product-price">От 15 000 ₽</div>
+                    <a class="product-btn" href="catalog.html?category=stove">Перейти в раздел</a>
+                </div>
+                <!-- 4 -->
+                <div class="product-card">
+                    <div class="product-image">
+                        <img alt="" src="./images/card4.png" width="250px"/>
                     </div>
-                    <div class="product-card">
-                        <div class="product-image">
-                            <img alt="" src="./images/card4.png" width="250px"/>
-                        </div>
-                        <div class="product-name">
-                            ГРПШ
-                        </div>
-                        <div class="product-desc">
-                            Регуляторные пункты · до 1000 м³/ч
-                        </div>
-                        <div class="product-price">
-                            от 180 000 ₽
-                        </div>
-                        <a class="product-btn" href="catalog.html?category=grpsh">
-                            Перейти в раздел
-                        </a>
+                    <div class="product-name">ГРПШ</div>
+                    <div class="product-desc">Регуляторные пункты · до 1000 м³/ч</div>
+                    <div class="product-price">от 180 000 ₽</div>
+                    <a class="product-btn" href="catalog.html?category=grpsh">Перейти в раздел</a>
+                </div>
+                <!-- 5 -->
+                <div class="product-card">
+                    <div class="product-image">
+                        <img alt="Комплектующие" src="./images/card16.png"/>
                     </div>
-                    <div class="product-card">
-                        <div class="product-image">
-                            <img alt="Комплектующие" src="./images/card16.png"/>
-                        </div>
-                        <div class="product-name">
-                            Комплектующие
-                        </div>
-                        <div class="product-desc">
-                            Арматура, автоматика и запасные части
-                        </div>
-                        <div class="product-price">
-                            от 500 ₽
-                        </div>
-                        <a class="product-btn" href="catalog.html?category=components">
-                            Перейти в раздел
-                        </a>
+                    <div class="product-name">Комплектующие</div>
+                    <div class="product-desc">Арматура, автоматика и запасные части</div>
+                    <div class="product-price">от 500 ₽</div>
+                    <a class="product-btn" href="catalog.html?category=components">Перейти в раздел</a>
+                </div>
+                <!-- 6 -->
+                <div class="product-card">
+                    <div class="product-image">
+                        <img alt="счетчики" src="./images/schet.png"/>
                     </div>
-                    <div class="product-card">
-                        <div class="product-image">
-                            <img alt="счетчики" src="./images/schet.png"/>
-                        </div>
-                        <div class="product-name">
-                            Счётчики газа
-                        </div>
-                        <div class="product-desc">
-                            Бытовые и промышленные модели
-                        </div>
-                        <div class="product-price">
-                            от 2000  ₽
-                        </div>
-                        <a class="product-btn" href="catalog.html?category=meters">
-                            Перейти в раздел
-                        </a>
-                    </div>
+                    <div class="product-name">Счётчики газа</div>
+                    <div class="product-desc">Бытовые и промышленные модели</div>
+                    <div class="product-price">от 2000  ₽</div>
+                    <a class="product-btn" href="catalog.html?category=meters">Перейти в раздел</a>
                 </div>
             </div>
-        </section>
-        <section class="services" id="services">
-            <div class="container">
-                <h2>
-                    Услуги и работы
-                </h2>
-                <div class="services-grid">
-                    <div class="services-list">
-                        <div class="service-item active" data-service="0">
-                            <div class="service-num">
-                                1
-                            </div>
-                            <div class="service-title">
-                                Проектирование газоснабжения
-                            </div>
-                            <div class="service-desc">
-                                Разрабатываем проектную документацию для частных домов, котельных и коммерческих объектов. Наши инженеры рассчитывают теплопотери, подбирают оптимальную мощность оборудования и готовят схемы, которые проходят согласование в газовой службе без задержек.
-                            </div>
-                        </div>
-                        <div class="service-item" data-service="1">
-                            <div class="service-num">
-                                2
-                            </div>
-                            <div class="service-title">
-                                Поставка оборудования
-                            </div>
-                            <div class="service-desc">
-                                Поставляем оборудование проверенных производителей. Помогаем подобрать совместимые модели и комплектующие под технические требования объекта.
-                            </div>
-                        </div>
-                        <div class="service-item" data-service="2">
-                            <div class="service-num">
-                                3
-                            </div>
-                            <div class="service-title">
-                                Шеф-монтаж и пусконаладка
-                            </div>
-                            <div class="service-desc">
-                                Наши инженеры выезжают на объект, контролируют правильность установки оборудования и выполняют пусконаладочные работы. Мы настраиваем автоматику, проверяем работу всех систем и сдаём объект газовой службе с полным пакетом исполнительной документации.
-                            </div>
-                        </div>
-                        <div class="service-item" data-service="3">
-                            <div class="service-num">
-                                4
-                            </div>
-                            <div class="service-title">
-                                Сервисное обслуживание
-                            </div>
-                            <div class="service-desc">
-                                Обеспечиваем техническую поддержку оборудования на всём протяжении его эксплуатации. Проводим плановое обслуживание, выполняем гарантийный и постгарантийный ремонт, обучаем персонал заказчика правилам безопасной работы. Наши специалисты всегда на связи для оперативного решения любых вопросов.
-                            </div>
+        </div>
+    </section>
+
+    <!-- ================= SERVICES ================= -->
+    <section class="services" id="services">
+        <div class="container">
+            <h2>Услуги и работы</h2>
+            <div class="services-grid">
+                <div class="services-list">
+                   
+                    <div class="service-item active" data-service="0">
+                        <div class="service-num">1</div>
+                        <div class="service-title">Проектирование газоснабжения</div>
+                        <div class="service-desc">
+                            Разрабатываем проектную документацию для частных домов, котельных и коммерческих объектов. Наши инженеры рассчитывают теплопотери, подбирают оптимальную мощность оборудования и готовят схемы, которые проходят согласование в газовой службе без задержек.
                         </div>
                     </div>
-                    <div class="services-image">
-                        <img alt="Услуги ГазПроект" id="serviceImage" src="./images/usl1.png"/>
+                    
+                    <div class="service-item" data-service="1">
+                        <div class="service-num">2</div>
+                        <div class="service-title">Поставка оборудования</div>
+                        <div class="service-desc">
+                            Поставляем оборудование проверенных производителей. Помогаем подобрать совместимые модели и комплектующие под технические требования объекта.
+                        </div>
                     </div>
+                    <!-- 3 -->
+                    <div class="service-item" data-service="2">
+                        <div class="service-num">3</div>
+                        <div class="service-title">Шеф-монтаж и пусконаладка</div>
+                        <div class="service-desc">
+                            Наши инженеры выезжают на объект, контролируют правильность установки оборудования и выполняют пусконаладочные работы. Мы настраиваем автоматику, проверяем работу всех систем и сдаём объект газовой службе с полным пакетом исполнительной документации.
+                        </div>
+                    </div>
+                    <!-- 4 -->
+                    <div class="service-item" data-service="3">
+                        <div class="service-num">4</div>
+                        <div class="service-title">Сервисное обслуживание</div>
+                        <div class="service-desc">
+                            Обеспечиваем техническую поддержку оборудования на всём протяжении его эксплуатации. Проводим плановое обслуживание, выполняем гарантийный и постгарантийный ремонт, обучаем персонал заказчика правилам безопасной работы. Наши специалисты всегда на связи для оперативного решения любых вопросов.
+                        </div>
+                    </div>
+                </div>
+                <!-- БЛОК С КАРТИНКОЙ -->
+                <div class="services-image">
+                    <img alt="Услуги ГазПроект" id="serviceImage" src="./images/usl1.png"/>
                 </div>
             </div>
-        </section>
-        <section class="projects" id="projects">
-            <div class="container">
-                <div class="projects-header">
-                    <h2>
-                        Выполненные проекты
-                    </h2>
-                    <a class="catalog-link" href="projects.html">
-                        Смотреть еще проекты →
-                    </a>
+        </div>
+    </section>
+
+    <!-- ================= PROJECTS ================= -->
+    <section class="projects" id="projects">
+        <div class="container">
+            <div class="projects-header">
+                <h2>Выполненные проекты</h2>
+                <a class="catalog-link" href="projects.html">Смотреть еще проекты →</a>
+            </div>
+            <div class="projects-grid">
+                <!-- 1 -->
+                <div class="project-card">
+                    <div class="img-pr project-placeholder project-placeholder-1">
+                        <img alt="" src="./images/project1.png"/>
+                    </div>
+                    <div class="project-overlay">
+                        <div class="project-location">г. Череповец</div>
+                        <div class="project-name">Котельная, 100 кВт</div>
+                        <div class="project-detail-text">
+                            Спроектировали котельную под ключ. Установили два котла, обвязку, автоматику и систему дымоудаления. Сдали объект газовой службе.
+                        </div>
+                    </div>
                 </div>
-                <div class="projects-grid">
-                    <div class="project-card">
-                        <div class="img-pr project-placeholder project-placeholder-1">
-                            <img alt="" src="./images/project1.png"/>
-                        </div>
-                        <div class="project-overlay">
-                            <div class="project-location">
-                                г. Череповец
-                            </div>
-                            <div class="project-name">
-                                Котельная, 100 кВт
-                            </div>
-                            <div class="project-detail-text">
-                                Спроектировали котельную под ключ. Установили два котла, обвязку, автоматику и систему дымоудаления. Сдали объект газовой службе.
-                            </div>
+                <!-- 2 -->
+                <div class="project-card">
+                    <div class="img-pr project-placeholder project-placeholder-2">
+                        <img alt="" src="./images/project2.png"/>
+                    </div>
+                    <div class="project-overlay">
+                        <div class="project-location">п. Майский</div>
+                        <div class="project-name">Частный дом, 180 м²</div>
+                        <div class="project-detail-text">
+                            Подобрали и установили настенный газовый котёл. Смонтировали систему отопления и водоснабжения. Настроили автоматику, провели пусконаладку.
                         </div>
                     </div>
-                    <div class="project-card">
-                        <div class="img-pr project-placeholder project-placeholder-2">
-                            <img alt="" src="./images/project2.png"/>
-                        </div>
-                        <div class="project-overlay">
-                            <div class="project-location">
-                                п. Майский
-                            </div>
-                            <div class="project-name">
-                                Частный дом, 180 м²
-                            </div>
-                            <div class="project-detail-text">
-                                Подобрали и установили настенный газовый котёл. Смонтировали систему отопления и водоснабжения. Настроили автоматику, провели пусконаладку.
-                            </div>
-                        </div>
+                </div>
+                <!-- 3 -->
+                <div class="project-card">
+                    <div class="img-pr project-placeholder project-placeholder-3">
+                        <img alt="" src="./images/project3.png"/>
                     </div>
-                    <div class="project-card">
-                        <div class="img-pr project-placeholder project-placeholder-3">
-                            <img alt="" src="./images/project3.png"/>
-                        </div>
-                        <div class="project-overlay">
-                            <div class="project-location">
-                                г. Вологда
-                            </div>
-                            <div class="project-name">
-                                Магазин, 40 кВт
-                            </div>
-                            <div class="project-detail-text">
-                                Смонтировали газовое отопление для торгового зала. Установили котёл в подсобке, провели трубы и радиаторы. Оформили документы, дали гарантию 3 года.
-                            </div>
+                    <div class="project-overlay">
+                        <div class="project-location">г. Вологда</div>
+                        <div class="project-name">Магазин, 40 кВт</div>
+                        <div class="project-detail-text">
+                            Смонтировали газовое отопление для торгового зала. Установили котёл в подсобке, провели трубы и радиаторы. Оформили документы, дали гарантию 3 года.
                         </div>
                     </div>
                 </div>
             </div>
-        </section>
-        <section class="form-section" id="form">
-            <img alt="Фон" class="form-bg-img" src="./images/form.png"/>
-            <div class="form-wrapper">
-                <h2 class="form-title">
-                    Оставьте заявку – перезвоним за 15 минут
-                </h2>
-                <form class="custom-form" id="mainForm">
-                    <div class="form-row form-row-1">
-                        <div class="form-group">
-                            <label>
-                                Имя
-                            </label>
-                            <input name="name" placeholder="Иван" required="" type="text"/>
-                        </div>
-                        <div class="form-group">
-                            <label>
-                                Телефон
-                            </label>
-                            <input name="phone" placeholder="+7 (___) ___-__-__" required="" type="tel"/>
-                        </div>
-                        <div class="form-group">
-                            <label>
-                                Email
-                            </label>
-                            <input name="email" placeholder="you@example.ru" required="" type="email"/>
-                        </div>
+        </div>
+    </section>
+
+    <!-- ================= FORM ================= -->
+    <section class="form-section" id="form">
+        <img alt="Фон" class="form-bg-img" src="./images/form.png"/>
+        <div class="form-wrapper">
+            <h2 class="form-title">Оставьте заявку – перезвоним за 15 минут</h2>
+            <form class="custom-form" id="mainForm">
+              
+                <div class="form-row form-row-1">
+                    <div class="form-group">
+                        <label>Имя</label>
+                        <input name="name" placeholder="Иван" required="" type="text"/>
                     </div>
-                    <div class="form-row form-row-2">
-                        <div class="form-group">
-                            <label>
-                                Тип оборудования
-                            </label>
-                            <select name="equipment" required="">
-                                <option value="">
-                                    Открыть список
-                                </option>
-                                <option>
-                                    Котлы газовые
-                                </option>
-                                <option>
-                                    Колонки газовые
-                                </option>
-                                <option>
-                                    Плиты газовые
-                                </option>
-                                <option>
-                                    ГРПШ
-                                </option>
-                                <option>
-                                    Автоматика и КИП
-                                </option>
-                                <option>
-                                    Запчасти
-                                </option>
-                                <option>
-                                    Комплексное решение (проект под ключ)
-                                </option>
-                                <option>
-                                    Другое
-                                </option>
-                            </select>
-                        </div>
-                        <div class="form-group">
-                            <label>
-                                Выберите задачу
-                            </label>
-                            <select name="task" required="">
-                                <option value="">
-                                    Открыть список
-                                </option>
-                                <option>
-                                    Подбор оборудования
-                                </option>
-                                <option>
-                                    Проектирование и расчёт
-                                </option>
-                                <option>
-                                    Покупка / доставка
-                                </option>
-                                <option>
-                                    Монтаж и пусконаладка
-                                </option>
-                                <option>
-                                    Сервис и ремонт
-                                </option>
-                                <option>
-                                    Обучение персонала
-                                </option>
-                            </select>
-                        </div>
+                    <div class="form-group">
+                        <label>Телефон</label>
+                        <input name="phone" placeholder="+7 (___) ___-__-__" required="" type="tel"/>
                     </div>
-                    <div class="form-row form-row-3">
-                        <div class="form-group">
-                            <label>
-                                Комментарий
-                            </label>
-                            <textarea name="comment" placeholder="Оборудование или задача...">
-                            </textarea>
-                        </div>
+                    <div class="form-group">
+                        <label>Email</label>
+                        <input name="email" placeholder="you@example.ru" required="" type="email"/>
                     </div>
-                    <div class="form-bottom">
-                        <label class="form-checkbox">
-                            <input id="formCheckbox" required="" type="checkbox"/>
+                </div>
+
+           
+                <div class="form-row form-row-2">
+                    <div class="form-group">
+                        <label>Тип оборудования</label>
+                        <select name="equipment" required="">
+                            <option value="">Открыть список</option>
+                            <option>Котлы газовые</option>
+                            <option>Колонки газовые</option>
+                            <option>Плиты газовые</option>
+                            <option>ГРПШ</option>
+                            <option>Автоматика и КИП</option>
+                            <option>Запчасти</option>
+                            <option>Комплексное решение (проект под ключ)</option>
+                            <option>Другое</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Выберите задачу</label>
+                        <select name="task" required="">
+                            <option value="">Открыть список</option>
+                            <option>Подбор оборудования</option>
+                            <option>Проектирование и расчёт</option>
+                            <option>Покупка / доставка</option>
+                            <option>Монтаж и пусконаладка</option>
+                            <option>Сервис и ремонт</option>
+                            <option>Обучение персонала</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Строка 3 -->
+                <div class="form-row form-row-3">
+                    <div class="form-group">
+                        <label>Комментарий</label>
+                        <textarea name="comment" placeholder="Оборудование или задача..."></textarea>
+                    </div>
+                </div>
+
+                <!-- Согласие и Кнопка -->
+                <div class="form-bottom">
+                    <label class="form-checkbox">
+                        <input id="formCheckbox" required="" type="checkbox"/>
+                        <span>
+                            Я ознакомлен(а) с
+                            <a href="./privacy.html" rel="noopener" target="_blank">политикой конфиденциальности</a>
+                            и даю
+                            <a href="./consent.html" rel="noopener" target="_blank">согласие на обработку персональных данных</a>.
+                        </span>
+                    </label>
+                    <button class="form-submit-btn" onclick="submitForm()" type="button">Отправить заявку</button>
+                </div>
+            </form>
+            <div class="form-success" id="formSuccess">
+                ✓ Спасибо! Мы получили вашу заявку и перезвоним в течение 15 минут.
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= FAQ ================= -->
+    <section class="faq" id="faq">
+        <div class="container">
+            <h2>Частые вопросы</h2>
+            <div class="faq-grid">
+                <!-- Левая часть: Форма вопроса -->
+                <div class="faq-form">
+                    <h3>Не нашли ответ?</h3>
+                    <p>Задайте вопрос, перезвоним в рабочее время.</p>
+                    <form id="faqForm">
+                        <div class="form-row">
+                            <div class="faq-group">
+                                <label>Имя</label>
+                                <input name="name" placeholder="Иван" required="" type="text"/>
+                            </div>
+                            <div class="faq-group">
+                                <label>Телефон</label>
+                                <input name="phone" placeholder="+7 (___) ___-__-__" required="" type="tel"/>
+                            </div>
+                        </div>
+                        <div class="faq-group faq-last-group">
+                            <label>Введите вопрос</label>
+                            <textarea name="question" placeholder="Ваш вопрос" required=""></textarea>
+                        </div>
+                        <label class="checkbox-row">
+                            <input required="" type="checkbox"/>
                             <span>
                                 Я ознакомлен(а) с
-                                <a href="./privacy.html" rel="noopener" target="_blank">
-                                    политикой конфиденциальности
-                                </a>
+                                <a href="./privacy.html" rel="noopener" target="_blank">политикой конфиденциальности</a>
                                 и даю
-                                <a href="./consent.html" rel="noopener" target="_blank">
-                                    согласие на обработку персональных данных
-                                </a>
-                                .
+                                <a href="./consent.html" rel="noopener" target="_blank">согласие на обработку персональных данных</a>.
                             </span>
                         </label>
-                        <button class="form-submit-btn" onclick="submitForm()" type="button">
-                            Отправить заявку
+                        <button onclick="submitFaqForm()" type="button">Отправить вопрос</button>
+                    </form>
+                    <div class="form-success faq-success" id="faqSuccess">
+                        ✓ Вопрос отправлен! Мы перезвоним вам.
+                    </div>
+                </div>
+
+                <!-- Правая часть: Аккордеон с вопросами -->
+                <div class="faq-list">
+                    <div class="faq-item">
+                        <div class="faq-question">
+                            <span>Для каких объектов вы работаете?</span>
+                            <div class="faq-toggle">+</div>
+                        </div>
+                        <div class="faq-answer">
+                            Работаем с частными домами, квартирами и небольшими котельными. От подбора оборудования до пусконаладки всё делаем сами.
+                        </div>
+                    </div>
+                    <div class="faq-item">
+                        <div class="faq-question">
+                            <span>Сколько времени занимает проект?</span>
+                            <div class="faq-toggle">+</div>
+                        </div>
+                        <div class="faq-answer">
+                            Схему и согласования мы готовим за 3–5 дней. Точный срок зависит от объекта и количества согласований.
+                        </div>
+                    </div>
+                    <div class="faq-item">
+                        <div class="faq-question">
+                            <span>Как быстро можно выполнить монтаж?</span>
+                            <div class="faq-toggle">+</div>
+                        </div>
+                        <div class="faq-answer">
+                            Монтаж занимает от 1 дня. Его выполняет наша собственная бригада, а запуск проходит по регламенту.
+                        </div>
+                    </div>
+                    <div class="faq-item">
+                        <div class="faq-question">
+                            <span>Какая гарантия на работы и оборудование?</span>
+                            <div class="faq-toggle">+</div>
+                        </div>
+                        <div class="faq-answer">
+                            Мы даём гарантию 3 года. Если что-то случилось, инженер выедет к вам в течение 24 часов.
+                        </div>
+                    </div>
+                    <div class="faq-item">
+                        <div class="faq-question">
+                            <span>Оборудование сертифицировано?</span>
+                            <div class="faq-toggle">+</div>
+                        </div>
+                        <div class="faq-answer">
+                            Да, всё оборудование сертифицировано. Подтверждающие документы мы передаём вместе с объектом.
+                        </div>
+                    </div>
+                    <div class="faq-item">
+                        <div class="faq-question">
+                            <span>Как подобрать мощность котла?</span>
+                            <div class="faq-toggle">+</div>
+                        </div>
+                        <div class="faq-answer">
+                            Мы подбираем мощность под ваш объект. Оставьте заявку в форме подбора, инженер уточнит параметры и предложит варианты.
+                        </div>
+                    </div>
+                    <div class="faq-item">
+                        <div class="faq-question">
+                            <span>Есть ли обслуживание после запуска?</span>
+                            <div class="faq-toggle">+</div>
+                        </div>
+                        <div class="faq-answer">
+                            Да, мы выполняем пусконаладку и сервис. Выезд инженера по заявке в течение 24 часов.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="documents" id="documents">
+    <div class="container">
+        <h2>Документы</h2>
+
+        <div class="documents-list documents-list--official">
+
+            <div class="doc-item" onclick="openDoc('tr-ts.pdf')">
+                <div class="doc-icon"><img src="./images/doc.png" alt=""></div>
+                <div class="doc-info">
+                    <h4>Сертификат соответствия ТР ТС</h4>
+                    <p>на газовое оборудование</p>
+                </div>
+            </div>
+
+            <div class="doc-item" onclick="openDoc('license-mchs.pdf')">
+                <div class="doc-icon"><img src="./images/doc.png" alt=""></div>
+                <div class="doc-info">
+                    <h4>Лицензия МЧС на монтаж</h4>
+                    <p>на выполнение работ</p>
+                </div>
+            </div>
+
+            <div class="doc-item" onclick="openDoc('sro.pdf')">
+                <div class="doc-icon"><img src="./images/doc.png" alt=""></div>
+                <div class="doc-info">
+                    <h4>Свидетельство о допуске СРО</h4>
+                    <p>на проектирование и строительство</p>
+                </div>
+            </div>
+
+            <div class="doc-item" onclick="openDoc('gost.pdf')">
+                <div class="doc-icon"><img src="./images/doc.png" alt=""></div>
+                <div class="doc-info">
+                    <h4>Сертификат ГОСТ на производство</h4>
+                    <p>подтверждение качества сборки</p>
+                </div>
+            </div>
+
+            <div class="doc-item" onclick="openDoc('passport-boiler.pdf')">
+                <div class="doc-icon"><img src="./images/doc.png" alt=""></div>
+                <div class="doc-info">
+                    <h4>Паспорт газового котла «ГазПроект»</h4>
+                    <p>руководство по эксплуатации</p>
+                </div>
+            </div>
+
+            <div class="doc-item" onclick="openDoc('ses.pdf')">
+                <div class="doc-icon"><img src="./images/doc.png" alt=""></div>
+                <div class="doc-info">
+                    <h4>Санитарно-эпидемиологическое заключение</h4>
+                    <p>СЭС на производство</p>
+                </div>
+            </div>
+
+            <div class="doc-item" onclick="openDoc('fire-safety.pdf')">
+                <div class="doc-icon"><img src="./images/doc.png" alt=""></div>
+                <div class="doc-info">
+                    <h4>Сертификат пожарной безопасности</h4>
+                    <p>на оборудование</p>
+                </div>
+            </div>
+
+            <div class="doc-item" onclick="openDoc('declaration-eaes.pdf')">
+                <div class="doc-icon"><img src="./images/doc.png" alt=""></div>
+                <div class="doc-info">
+                    <h4>Декларация о соответствии ЕАЭС</h4>
+                    <p>разрешение на продажу в РФ</p>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+    <!-- ================= REVIEWS ================= -->
+    <section class="reviews" id="reviews">
+        <div class="container">
+            <h2>Отзывы клиентов</h2>
+            <div class="reviews-slider" id="reviewsSlider">
+                <!-- 1 -->
+                <div class="review-card">
+                    <div class="review-header">
+                        <div class="review-rating" data-rating="4">
+                            <img alt="Огонь" class="flame" src="./images/flame.png"/>
+                            <img alt="Огонь" class="flame" src="./images/flame.png"/>
+                            <img alt="Огонь" class="flame" src="./images/flame.png"/>
+                            <img alt="Огонь" class="flame" src="./images/flame.png"/>
+                            <img alt="Пусто" class="flame empty" src="./images/flame2.png"/>
+                        </div>
+                        <div>
+                            <span class="review-author">Ольга</span>
+                            <span class="review-date">28.04.2026</span>
+                        </div>
+                    </div>
+                    <div class="review-text">
+                        Обратились в «ГазПроект» за подбором оборудования для котельной магазина. Помогли выбрать подходящее решение, организовали поставку. Монтаж и пусконаладка прошли без проблем.
+                    </div>
+                    <div class="review-photos">
+                        <img alt="Фото работы" onclick="openModal(this.src)" src="./images/shop.png"/>
+                        <img alt="Фото работы" onclick="openModal(this.src)" src="./images/shop2.png"/>
+                    </div>
+                </div>
+                <!-- 2 -->
+                <div class="review-card">
+                    <div class="review-header">
+                        <div class="review-rating" data-rating="5">
+                            <img alt="Огонь" class="flame" src="./images/flame.png"/>
+                            <img alt="Огонь" class="flame" src="./images/flame.png"/>
+                            <img alt="Огонь" class="flame" src="./images/flame.png"/>
+                            <img alt="Огонь" class="flame" src="./images/flame.png"/>
+                            <img alt="Огонь" class="flame" src="./images/flame.png"/>
+                        </div>
+                        <div>
+                            <span class="review-author">Дмитрий</span>
+                            <span class="review-date">02.04.26</span>
+                        </div>
+                    </div>
+                    <div class="review-text">
+                        Заказывали ГРПШ и автоматику для котельной. Менеджеры помогли с подбором, учли все технические нюансы. Отгрузку сделали в срок. Удобно, что менеджеры всегда на связи.
+                    </div>
+                </div>
+                <!-- 3 -->
+                <div class="review-card">
+                    <div class="review-header">
+                        <div class="review-rating" data-rating="5">
+                            <img alt="Огонь" class="flame" src="./images/flame.png"/>
+                            <img alt="Огонь" class="flame" src="./images/flame.png"/>
+                            <img alt="Огонь" class="flame" src="./images/flame.png"/>
+                            <img alt="Огонь" class="flame" src="./images/flame.png"/>
+                            <img alt="Огонь" class="flame" src="./images/flame.png"/>
+                        </div>
+                        <div>
+                            <span class="review-author">Анна</span>
+                            <span class="review-date">02.04.26</span>
+                        </div>
+                    </div>
+                    <div class="review-text">
+                        Меняли старую колонку на новую. Выбрала «ГазПроект» по совету знакомых. Привезли быстро, установили аккуратно, ничего не повредили. Отдельное спасибо за то, что объяснили, как пользоваться.
+                    </div>
+                    <div class="review-photos">
+                        <img alt="Фото работы" onclick="openModal(this.src)" src="./images/home.png"/>
+                    </div>
+                </div>
+                <!-- 4 -->
+                <div class="review-card">
+                    <div class="review-header">
+                        <div class="review-rating" data-rating="5">
+                            <img alt="Огонь" class="flame" src="./images/flame.png"/>
+                            <img alt="Огонь" class="flame" src="./images/flame.png"/>
+                            <img alt="Огонь" class="flame" src="./images/flame.png"/>
+                            <img alt="Огонь" class="flame" src="./images/flame.png"/>
+                            <img alt="Огонь" class="flame" src="./images/flame.png"/>
+                        </div>
+                        <div>
+                            <span class="review-author">Елена</span>
+                            <span class="review-date">02.04.26</span>
+                        </div>
+                    </div>
+                    <div class="review-text">
+                        Заказывали проект и монтаж отопления. Сделали всё под ключ: от проекта до запуска. Сдали документы в газовую службу без нашего участия. Очень удобно, что не пришлось никуда ездить.
+                    </div>
+                </div>
+                <!-- 5 -->
+                <div class="review-card">
+                    <div class="review-header">
+                        <div class="review-rating" data-rating="5">
+                            <img alt="Огонь" class="flame" src="./images/flame.png"/>
+                            <img alt="Огонь" class="flame" src="./images/flame.png"/>
+                            <img alt="Огонь" class="flame" src="./images/flame.png"/>
+                            <img alt="Огонь" class="flame" src="./images/flame.png"/>
+                            <img alt="Огонь" class="flame" src="./images/flame.png"/>
+                        </div>
+                        <div>
+                            <span class="review-author">Сергей</span>
+                            <span class="review-date">15.03.26</span>
+                        </div>
+                    </div>
+                    <div class="review-text">
+                        Обратился за подбором котла для частного дома 220 м². Инженер приехал, сделал замеры, предложил оптимальный вариант. Через неделю всё было смонтировано. Работает отлично, расход газа минимальный.
+                    </div>
+                </div>
+                <!-- 6 -->
+                <div class="review-card">
+                    <div class="review-header">
+                        <div class="review-rating" data-rating="4">
+                            <img alt="Огонь" class="flame" src="./images/flame.png"/>
+                            <img alt="Огонь" class="flame" src="./images/flame.png"/>
+                            <img alt="Огонь" class="flame" src="./images/flame.png"/>
+                            <img alt="Огонь" class="flame" src="./images/flame.png"/>
+                            <img alt="Пусто" class="flame empty" src="./images/flame2.png"/>
+                        </div>
+                        <div>
+                            <span class="review-author">Михаил</span>
+                            <span class="review-date">28.02.26</span>
+                        </div>
+                    </div>
+                    <div class="review-text">
+                        Заказывали ГРПШ для промышленного объекта. Сроки соблюдены, документация полная. Единственное — хотелось бы чуть быстрее согласование, но в целом всё на высоте.
+                    </div>
+                </div>
+                <!-- 7 -->
+                <div class="review-card">
+                    <div class="review-header">
+                        <div class="review-rating" data-rating="5">
+                            <img alt="Огонь" class="flame" src="./images/flame.png"/>
+                            <img alt="Огонь" class="flame" src="./images/flame.png"/>
+                            <img alt="Огонь" class="flame" src="./images/flame.png"/>
+                            <img alt="Огонь" class="flame" src="./images/flame.png"/>
+                            <img alt="Огонь" class="flame" src="./images/flame.png"/>
+                        </div>
+                        <div>
+                            <span class="review-author">Татьяна</span>
+                            <span class="review-date">10.02.26</span>
+                        </div>
+                    </div>
+                    <div class="review-text">
+                        Устанавливали газовую плиту в новом кафе. Ребята приехали вовремя, всё подключили, проверили, объяснили правила эксплуатации. Очень профессиональный подход!
+                    </div>
+                    <div class="review-photos">
+                        <img alt="Фото работы" onclick="openModal(this.src)" src="./images/kafe.png"/>
+                    </div>
+                </div>
+                <!-- 8 -->
+                <div class="review-card">
+                    <div class="review-header">
+                        <div class="review-rating" data-rating="5">
+                            <img alt="Огонь" class="flame" src="./images/flame.png"/>
+                            <img alt="Огонь" class="flame" src="./images/flame.png"/>
+                            <img alt="Огонь" class="flame" src="./images/flame.png"/>
+                            <img alt="Огонь" class="flame" src="./images/flame.png"/>
+                            <img alt="Огонь" class="flame" src="./images/flame.png"/>
+                        </div>
+                        <div>
+                            <span class="review-author">Алексей</span>
+                            <span class="review-date">05.01.26</span>
+                        </div>
+                    </div>
+                    <div class="review-text">
+                        Третий год пользуемся оборудованием от «ГазПроект». Ни одной поломки, сервис приезжает по графику. Рекомендую всем, кто ценит надёжность и качество.
+                    </div>
+                </div>
+            </div>
+            <div class="reviews-cta">
+                <button onclick="openReviewModal()">Оставить отзыв</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= МОДАЛЬНОЕ ОКНО ДЛЯ НАПИСАНИЯ ОТЗЫВА ================= -->
+    <div class="modal" id="reviewModal">
+        <div class="modal-content review-modal-content">
+            <button class="modal-close" onclick="closeReviewModal()">×</button>
+            <p class="review-submit-status" hidden="" id="reviewSubmitStatus" role="status">
+                Отзыв отправлен на проверку.
+            </p>
+            <!-- Форма отзыва без авторизации -->
+            <div id="reviewFormContainer">
+                <h3>Оставить отзыв</h3>
+                <div class="rating-input review-rating-input">
+                    <p class="review-rating-label">Ваша оценка:</p>
+                    <div aria-label="Оценка" class="stars-select" id="starsSelect" role="radiogroup">
+                        <button aria-label="1 огонёк" aria-pressed="false" data-value="1" type="button">
+                            <img alt="" src="./images/flame.png"/>
+                        </button>
+                        <button aria-label="2 огонька" aria-pressed="false" data-value="2" type="button">
+                            <img alt="" src="./images/flame.png"/>
+                        </button>
+                        <button aria-label="3 огонька" aria-pressed="false" data-value="3" type="button">
+                            <img alt="" src="./images/flame.png"/>
+                        </button>
+                        <button aria-label="4 огонька" aria-pressed="false" data-value="4" type="button">
+                            <img alt="" src="./images/flame.png"/>
+                        </button>
+                        <button aria-label="5 огоньков" aria-pressed="true" data-value="5" type="button">
+                            <img alt="" src="./images/flame.png"/>
                         </button>
                     </div>
-                </form>
-                <div class="form-success" id="formSuccess">
-                    ✓ Спасибо! Мы получили вашу заявку и перезвоним в течение 15 минут.
                 </div>
-            </div>
-        </section>
-        <section class="faq" id="faq">
-            <div class="container">
-                <h2>
-                    Частые вопросы
-                </h2>
-                <div class="faq-grid">
-                    <div class="faq-form">
-                        <h3>
-                            Не нашли ответ?
-                        </h3>
-                        <p>
-                            Задайте вопрос, перезвоним в рабочее время.
-                        </p>
-                        <form id="faqForm">
-                            <div class="form-row">
-                                <div class="faq-group">
-                                    <label>
-                                        Имя
-                                    </label>
-                                    <input name="name" placeholder="Иван" required="" type="text"/>
-                                </div>
-                                <div class="faq-group">
-                                    <label>
-                                        Телефон
-                                    </label>
-                                    <input name="phone" placeholder="+7 (___) ___-__-__" required="" type="tel"/>
-                                </div>
-                            </div>
-                            <div class="faq-group faq-last-group">
-                                <label>
-                                    Введите вопрос
-                                </label>
-                                <textarea name="question" placeholder="Ваш вопрос" required="">
-                                </textarea>
-                            </div>
-                            <label class="checkbox-row">
-                                <input required="" type="checkbox"/>
-                                <span>
-                                    Я ознакомлен(а) с
-                                    <a href="./privacy.html" rel="noopener" target="_blank">
-                                        политикой конфиденциальности
-                                    </a>
-                                    и даю
-                                    <a href="./consent.html" rel="noopener" target="_blank">
-                                        согласие на обработку персональных данных
-                                    </a>
-                                    .
-                                </span>
-                            </label>
-                            <button onclick="submitFaqForm()" type="button">
-                                Отправить вопрос
-                            </button>
-                        </form>
-                        <div class="form-success faq-success" id="faqSuccess">
-                            ✓ Вопрос отправлен! Мы перезвоним вам.
-                        </div>
-                    </div>
-                    <div class="faq-list">
-                        <div class="faq-item">
-                            <div class="faq-question">
-                                <span>
-                                    Для каких объектов вы работаете?
-                                </span>
-                                <div class="faq-toggle">
-                                    +
-                                </div>
-                            </div>
-                            <div class="faq-answer">
-                                Работаем с частными домами, квартирами и небольшими котельными. От подбора оборудования до пусконаладки всё делаем сами.
-                            </div>
-                        </div>
-                        <div class="faq-item">
-                            <div class="faq-question">
-                                <span>
-                                    Сколько времени занимает проект?
-                                </span>
-                                <div class="faq-toggle">
-                                    +
-                                </div>
-                            </div>
-                            <div class="faq-answer">
-                                Схему и согласования мы готовим за 3–5 дней. Точный срок зависит от объекта и количества согласований.
-                            </div>
-                        </div>
-                        <div class="faq-item">
-                            <div class="faq-question">
-                                <span>
-                                    Как быстро можно выполнить монтаж?
-                                </span>
-                                <div class="faq-toggle">
-                                    +
-                                </div>
-                            </div>
-                            <div class="faq-answer">
-                                Монтаж занимает от 1 дня. Его выполняет наша собственная бригада, а запуск проходит по регламенту.
-                            </div>
-                        </div>
-                        <div class="faq-item">
-                            <div class="faq-question">
-                                <span>
-                                    Какая гарантия на работы и оборудование?
-                                </span>
-                                <div class="faq-toggle">
-                                    +
-                                </div>
-                            </div>
-                            <div class="faq-answer">
-                                Мы даём гарантию 3 года. Если что-то случилось, инженер выедет к вам в течение 24 часов.
-                            </div>
-                        </div>
-                        <div class="faq-item">
-                            <div class="faq-question">
-                                <span>
-                                    Оборудование сертифицировано?
-                                </span>
-                                <div class="faq-toggle">
-                                    +
-                                </div>
-                            </div>
-                            <div class="faq-answer">
-                                Да, всё оборудование сертифицировано. Подтверждающие документы мы передаём вместе с объектом.
-                            </div>
-                        </div>
-                        <div class="faq-item">
-                            <div class="faq-question">
-                                <span>
-                                    Как подобрать мощность котла?
-                                </span>
-                                <div class="faq-toggle">
-                                    +
-                                </div>
-                            </div>
-                            <div class="faq-answer">
-                                Мы подбираем мощность под ваш объект. Оставьте заявку в форме подбора, инженер уточнит параметры и предложит варианты.
-                            </div>
-                        </div>
-                        <div class="faq-item">
-                            <div class="faq-question">
-                                <span>
-                                    Есть ли обслуживание после запуска?
-                                </span>
-                                <div class="faq-toggle">
-                                    +
-                                </div>
-                            </div>
-                            <div class="faq-answer">
-                                Да, мы выполняем пусконаладку и сервис. Выезд инженера по заявке в течение 24 часов.
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-        <section class="documents" id="documents">
-            <div class="container">
-                <h2>
-                    Документы
-                </h2>
-                <div class="documents-list documents-list--official">
-                    <a class="doc-item" href="https://baxi.ru/upload/iblock/dff/c05nyadmulj4zzk3bpi3nn9qotj3kpn5/Eco-Four-kotly-_-instruktsiya.pdf" rel="noopener" target="_blank">
-                        <span class="doc-icon">
-                            <img alt="" src="./images/doc.png"/>
-                        </span>
-                        <span class="doc-info">
-                            <strong>
-                                Сертификат соответствия ТР ТС
-                            </strong>
-                            <span>
-                                на газовое оборудование
-                            </span>
-                        </span>
-                        <span class="doc-open">
-                            Открыть PDF ↗
-                        </span>
-                    </a>
-                    <a class="doc-item" href="https://vaillant.tech/catalog/instruktsii" rel="noopener" target="_blank">
-                        <span class="doc-icon">
-                            <img alt="" src="./images/doc.png"/>
-                        </span>
-                        <span class="doc-info">
-                            <strong>
-                                Лицензия МЧС на монтаж
-                            </strong>
-                            <span>
-                                на выполнение работ
-                            </span>
-                        </span>
-                        <span class="doc-open">
-                            Открыть ↗
-                        </span>
-                    </a>
-                    <a class="doc-item" href="https://darina.su/documents/" rel="noopener" target="_blank">
-                        <span class="doc-icon">
-                            <img alt="" src="./images/doc.png"/>
-                        </span>
-                        <span class="doc-info">
-                            <strong>
-                                Свидетельство о допуске СРО
-                            </strong>
-                            <span>
-                                на проектирование и строительство
-                            </span>
-                        </span>
-                        <span class="doc-open">
-                            Открыть ↗
-                        </span>
-                    </a>
-                    <a class="doc-item" href="https://greta.ua/service/instructions.html" rel="noopener" target="_blank">
-                        <span class="doc-icon">
-                            <img alt="" src="./images/doc.png"/>
-                        </span>
-                        <span class="doc-info">
-                            <strong>
-                                Сертификат ГОСТ на производство
-                            </strong>
-                            <span>
-                                подтверждение качества сборки
-                            </span>
-                        </span>
-                        <span class="doc-open">
-                            Открыть ↗
-                        </span>
-                    </a>
-                    <a class="doc-item" href="https://service.baxi.ru/" rel="noopener" target="_blank">
-                        <span class="doc-icon">
-                            <img alt="" src="./images/doc.png"/>
-                        </span>
-                        <span class="doc-info">
-                            <strong>
-                                Паспорт газового котла «ГазПроект»
-                            </strong>
-                            <span>
-                                руководство по эксплуатации
-                            </span>
-                        </span>
-                        <span class="doc-open">
-                            Открыть ↗
-                        </span>
-                    </a>
-                    <a class="doc-item" href="https://www.eac.gov.ru/" rel="noopener" target="_blank">
-                        <span class="doc-icon">
-                            <img alt="" src="./images/doc.png"/>
-                        </span>
-                        <span class="doc-info">
-                            <strong>
-                                Санитарно-эпидемиологическое заключение
-                            </strong>
-                            <span>
-                                СЭС на производство
-                            </span>
-                        </span>
-                        <span class="doc-open">
-                            Открыть ↗
-                        </span>
-                    </a>
-                    <a class="doc-item" href="https://docs.cntd.ru/" rel="noopener" target="_blank">
-                        <span class="doc-icon">
-                            <img alt="" src="./images/doc.png"/>
-                        </span>
-                        <span class="doc-info">
-                            <strong>
-                                Сертификат пожарной безопасности
-                            </strong>
-                            <span>
-                                на оборудование
-                            </span>
-                        </span>
-                        <span class="doc-open">
-                            Открыть ↗
-                        </span>
-                    </a>
-                    <a class="doc-item" href="https://www.gost.ru/" rel="noopener" target="_blank">
-                        <span class="doc-icon">
-                            <img alt="" src="./images/doc.png"/>
-                        </span>
-                        <span class="doc-info">
-                            <strong>
-                                Декларация о соответствии ЕАЭС
-                            </strong>
-                            <span>
-                                разрешение на продажу в РФ
-                            </span>
-                        </span>
-                        <span class="doc-open">
-                            Открыть ↗
-                        </span>
-                    </a>
-                </div>
-            </div>
-        </section>
-        <section class="reviews" id="reviews">
-            <div class="container">
-                <h2>
-                    Отзывы клиентов
-                </h2>
-                <div class="reviews-slider" id="reviewsSlider">
-                    <div class="review-card">
-                        <div class="review-header">
-                            <div class="review-rating" data-rating="4">
-                                <img alt="Огонь" class="flame" src="./images/flame.png"/>
-                                <img alt="Огонь" class="flame" src="./images/flame.png"/>
-                                <img alt="Огонь" class="flame" src="./images/flame.png"/>
-                                <img alt="Огонь" class="flame" src="./images/flame.png"/>
-                                <img alt="Пусто" class="flame empty" src="./images/flame2.png"/>
-                            </div>
-                            <div>
-                                <span class="review-author">
-                                    Ольга
-                                </span>
-                                <span class="review-date">
-                                    28.04.2026
-                                </span>
-                            </div>
-                        </div>
-                        <div class="review-text">
-                            Обратились в «ГазПроект» за подбором оборудования для котельной магазина. Помогли выбрать подходящее решение, организовали поставку. Монтаж и пусконаладка прошли без проблем.
-                        </div>
-                        <div class="review-photos">
-                            <img alt="Фото работы" onclick="openModal(this.src)" src="./images/shop.png"/>
-                            <img alt="Фото работы" onclick="openModal(this.src)" src="./images/shop2.png"/>
-                        </div>
-                    </div>
-                    <div class="review-card">
-                        <div class="review-header">
-                            <div class="review-rating" data-rating="5">
-                                <img alt="Огонь" class="flame" src="./images/flame.png"/>
-                                <img alt="Огонь" class="flame" src="./images/flame.png"/>
-                                <img alt="Огонь" class="flame" src="./images/flame.png"/>
-                                <img alt="Огонь" class="flame" src="./images/flame.png"/>
-                                <img alt="Огонь" class="flame" src="./images/flame.png"/>
-                            </div>
-                            <div>
-                                <span class="review-author">
-                                    Дмитрий
-                                </span>
-                                <span class="review-date">
-                                    02.04.26
-                                </span>
-                            </div>
-                        </div>
-                        <div class="review-text">
-                            Заказывали ГРПШ и автоматику для котельной. Менеджеры помогли с подбором, учли все технические нюансы. Отгрузку сделали в срок. Удобно, что менеджеры всегда на связи.
-                        </div>
-                    </div>
-                    <div class="review-card">
-                        <div class="review-header">
-                            <div class="review-rating" data-rating="5">
-                                <img alt="Огонь" class="flame" src="./images/flame.png"/>
-                                <img alt="Огонь" class="flame" src="./images/flame.png"/>
-                                <img alt="Огонь" class="flame" src="./images/flame.png"/>
-                                <img alt="Огонь" class="flame" src="./images/flame.png"/>
-                                <img alt="Огонь" class="flame" src="./images/flame.png"/>
-                            </div>
-                            <div>
-                                <span class="review-author">
-                                    Анна
-                                </span>
-                                <span class="review-date">
-                                    02.04.26
-                                </span>
-                            </div>
-                        </div>
-                        <div class="review-text">
-                            Меняли старую колонку на новую. Выбрала «ГазПроект» по совету знакомых. Привезли быстро, установили аккуратно, ничего не повредили. Отдельное спасибо за то, что объяснили, как пользоваться.
-                        </div>
-                        <div class="review-photos">
-                            <img alt="Фото работы" onclick="openModal(this.src)" src="./images/home.png"/>
-                        </div>
-                    </div>
-                    <div class="review-card">
-                        <div class="review-header">
-                            <div class="review-rating" data-rating="5">
-                                <img alt="Огонь" class="flame" src="./images/flame.png"/>
-                                <img alt="Огонь" class="flame" src="./images/flame.png"/>
-                                <img alt="Огонь" class="flame" src="./images/flame.png"/>
-                                <img alt="Огонь" class="flame" src="./images/flame.png"/>
-                                <img alt="Огонь" class="flame" src="./images/flame.png"/>
-                            </div>
-                            <div>
-                                <span class="review-author">
-                                    Елена
-                                </span>
-                                <span class="review-date">
-                                    02.04.26
-                                </span>
-                            </div>
-                        </div>
-                        <div class="review-text">
-                            Заказывали проект и монтаж отопления. Сделали всё под ключ: от проекта до запуска. Сдали документы в газовую службу без нашего участия. Очень удобно, что не пришлось никуда ездить.
-                        </div>
-                    </div>
-                    <div class="review-card">
-                        <div class="review-header">
-                            <div class="review-rating" data-rating="5">
-                                <img alt="Огонь" class="flame" src="./images/flame.png"/>
-                                <img alt="Огонь" class="flame" src="./images/flame.png"/>
-                                <img alt="Огонь" class="flame" src="./images/flame.png"/>
-                                <img alt="Огонь" class="flame" src="./images/flame.png"/>
-                                <img alt="Огонь" class="flame" src="./images/flame.png"/>
-                            </div>
-                            <div>
-                                <span class="review-author">
-                                    Сергей
-                                </span>
-                                <span class="review-date">
-                                    15.03.26
-                                </span>
-                            </div>
-                        </div>
-                        <div class="review-text">
-                            Обратился за подбором котла для частного дома 220 м². Инженер приехал, сделал замеры, предложил оптимальный вариант. Через неделю всё было смонтировано. Работает отлично, расход газа минимальный.
-                        </div>
-                    </div>
-                    <div class="review-card">
-                        <div class="review-header">
-                            <div class="review-rating" data-rating="4">
-                                <img alt="Огонь" class="flame" src="./images/flame.png"/>
-                                <img alt="Огонь" class="flame" src="./images/flame.png"/>
-                                <img alt="Огонь" class="flame" src="./images/flame.png"/>
-                                <img alt="Огонь" class="flame" src="./images/flame.png"/>
-                                <img alt="Пусто" class="flame empty" src="./images/flame2.png"/>
-                            </div>
-                            <div>
-                                <span class="review-author">
-                                    Михаил
-                                </span>
-                                <span class="review-date">
-                                    28.02.26
-                                </span>
-                            </div>
-                        </div>
-                        <div class="review-text">
-                            Заказывали ГРПШ для промышленного объекта. Сроки соблюдены, документация полная. Единственное — хотелось бы чуть быстрее согласование, но в целом всё на высоте.
-                        </div>
-                    </div>
-                    <div class="review-card">
-                        <div class="review-header">
-                            <div class="review-rating" data-rating="5">
-                                <img alt="Огонь" class="flame" src="./images/flame.png"/>
-                                <img alt="Огонь" class="flame" src="./images/flame.png"/>
-                                <img alt="Огонь" class="flame" src="./images/flame.png"/>
-                                <img alt="Огонь" class="flame" src="./images/flame.png"/>
-                                <img alt="Огонь" class="flame" src="./images/flame.png"/>
-                            </div>
-                            <div>
-                                <span class="review-author">
-                                    Татьяна
-                                </span>
-                                <span class="review-date">
-                                    10.02.26
-                                </span>
-                            </div>
-                        </div>
-                        <div class="review-text">
-                            Устанавливали газовую плиту в новом кафе. Ребята приехали вовремя, всё подключили, проверили, объяснили правила эксплуатации. Очень профессиональный подход!
-                        </div>
-                        <div class="review-photos">
-                            <img alt="Фото работы" onclick="openModal(this.src)" src="./images/kafe.png"/>
-                        </div>
-                    </div>
-                    <div class="review-card">
-                        <div class="review-header">
-                            <div class="review-rating" data-rating="5">
-                                <img alt="Огонь" class="flame" src="./images/flame.png"/>
-                                <img alt="Огонь" class="flame" src="./images/flame.png"/>
-                                <img alt="Огонь" class="flame" src="./images/flame.png"/>
-                                <img alt="Огонь" class="flame" src="./images/flame.png"/>
-                                <img alt="Огонь" class="flame" src="./images/flame.png"/>
-                            </div>
-                            <div>
-                                <span class="review-author">
-                                    Алексей
-                                </span>
-                                <span class="review-date">
-                                    05.01.26
-                                </span>
-                            </div>
-                        </div>
-                        <div class="review-text">
-                            Третий год пользуемся оборудованием от «ГазПроект». Ни одной поломки, сервис приезжает по графику. Рекомендую всем, кто ценит надёжность и качество.
-                        </div>
-                    </div>
-                </div>
-                <div class="reviews-cta">
-                    <button onclick="openReviewModal()">
-                        Оставить отзыв
-                    </button>
-                </div>
-            </div>
-        </section>
-        <div class="modal" id="reviewModal">
-            <div class="modal-content review-modal-content">
-                <button class="modal-close" onclick="closeReviewModal()">
-                    ×
-                </button>
-                <p class="review-submit-status" hidden="" id="reviewSubmitStatus" role="status">
-                    Отзыв отправлен на проверку.
-                </p>
-                <div id="reviewFormContainer">
-                    <h3>
-                        Оставить отзыв
-                    </h3>
-                    <div class="rating-input review-rating-input">
-                        <p class="review-rating-label">
-                            Ваша оценка:
-                        </p>
-                        <div aria-label="Оценка" class="stars-select" id="starsSelect" role="radiogroup">
-                            <button aria-label="1 огонёк" aria-pressed="false" data-value="1" type="button">
-                                <img alt="" src="./images/flame.png"/>
-                            </button>
-                            <button aria-label="2 огонька" aria-pressed="false" data-value="2" type="button">
-                                <img alt="" src="./images/flame.png"/>
-                            </button>
-                            <button aria-label="3 огонька" aria-pressed="false" data-value="3" type="button">
-                                <img alt="" src="./images/flame.png"/>
-                            </button>
-                            <button aria-label="4 огонька" aria-pressed="false" data-value="4" type="button">
-                                <img alt="" src="./images/flame.png"/>
-                            </button>
-                            <button aria-label="5 огоньков" aria-pressed="true" data-value="5" type="button">
-                                <img alt="" src="./images/flame.png"/>
-                            </button>
-                        </div>
-                    </div>
-                    <input class="review-author-input" id="reviewAuthor" placeholder="Ваше имя" required="" type="text"/>
-                    <textarea id="reviewText" placeholder="Напишите ваш отзыв..." required="" rows="5">
-                    </textarea>
-                    <div class="file-upload-wrapper">
-                        <label class="review-photo-label" for="reviewPhotosInput">
-                            Добавить фотографии (до 5 МБ каждая)
-                        </label>
-                        <input id="reviewPhotosInput" class="review-photos-input" multiple="" style="display: none;" type="file" accept="image/jpeg,image/png,image/webp"/>
-                        <div class="file-upload-row">
-                            <label class="custom-file-btn" for="reviewPhotosInput">
-                                Выбрать фотографии
-                            </label>
-                            <span class="file-upload-text">
-                                Файлы не выбраны
-                            </span>
-                        </div>
-                    </div>
-                    <div aria-live="polite" class="review-photo-preview" id="reviewPhotoPreview">
-                    </div>
-                    <span>
-                        <input id="reviewPersonalConsent" required="" type="checkbox"/>
-                        Я ознакомлен(а) с
-                        <a href="./privacy.html" rel="noopener" target="_blank">
-                            политикой конфиденциальности
-                        </a>
-                        и даю
-                        <a href="./consent.html" rel="noopener" target="_blank">
-                            согласие на обработку персональных данных
-                        </a>
-                        .
-                    </span>
-                    <button class="modal-btn review-submit-button" onclick="submitReview()" type="button">
-                        Отправить отзыв
-                    </button>
-                </div>
+                <input class="review-author-input" id="reviewAuthor" placeholder="Ваше имя" required="" type="text"/>
+<textarea id="reviewText" placeholder="Напишите ваш отзыв..." required="" rows="5"></textarea>
+
+<!-- Блок загрузки фото (скрытый инпут + кастомная кнопка) -->
+<div class="file-upload-wrapper">
+    <label class="review-photo-label" for="reviewPhotosInput">Добавить фотографии (до 5 МБ каждая)</label>
+    <input id="reviewPhotosInput" class="review-photos-input" type="file" accept="image/jpeg,image/png,image/webp" multiple style="display: none;" />
+    
+    <div class="file-upload-row">
+        <label for="reviewPhotosInput" class="custom-file-btn">Выбрать фотографии</label>
+        <span class="file-upload-text">Файлы не выбраны</span>
+    </div>
+</div>
+
+<div id="reviewPhotoPreview" class="review-photo-preview" aria-live="polite"></div>
+
+<span>
+    <input id="reviewPersonalConsent" required="" type="checkbox"/>
+    Я ознакомлен(а) с
+    <a href="./privacy.html" rel="noopener" target="_blank">политикой конфиденциальности</a>
+    и даю
+    <a href="./consent.html" rel="noopener" target="_blank">согласие на обработку персональных данных</a>.
+</span>
+<button class="modal-btn review-submit-button" onclick="submitReview()" type="button">Отправить отзыв</button>
             </div>
         </div>
-        <footer id="contacts">
-            <div class="container">
-                <div class="footer-grid">
-                    <div class="footer-brand">
-                        <div class="logo-block">
-                            <img alt="" src="./images/logo.svg" width="200px"/>
-                        </div>
-                        <p>
-                            Производство газового оборудования
-                        </p>
-                        <div class="social-links">
-                            <a class="social-link vk" href="#">
-                                <img alt="" src="./images/vk.png"/>
-                            </a>
-                            <a class="social-link tg" href="#">
-                                <img alt="" src="./images/max.png"/>
-                            </a>
-                        </div>
+    </div>
+
+    <!-- ================= FOOTER ================= -->
+    <footer id="contacts">
+        <div class="container">
+            <div class="footer-grid">
+                <!-- 1. Бренд -->
+                <div class="footer-brand">
+                    <div class="logo-block">
+                        <img alt="" src="./images/logo.svg" width="200px"/>
                     </div>
-                    <div class="footer-col">
-                        <h4>
-                            Документы
-                        </h4>
-                        <ul>
-                            <li>
-                                <a href="https://baxi.ru/" rel="noopener" target="_blank">
-                                    Документация BAXI
-                                </a>
-                            </li>
-                            <li>
-                                <a href="https://vaillant.tech/catalog/instruktsii" rel="noopener" target="_blank">
-                                    Документация Vaillant
-                                </a>
-                            </li>
-                            <li>
-                                <a href="https://darina.su/documents/" rel="noopener" target="_blank">
-                                    Инструкции DARINA
-                                </a>
-                            </li>
-                            <li>
-                                <a href="https://greta.ua/service/instructions.html" rel="noopener" target="_blank">
-                                    Инструкции GRETA
-                                </a>
-                            </li>
-                            <li>
-                                <a href="index.html#documents">
-                                    Все документы
-                                </a>
-                            </li>
-                        </ul>
-                    </div>
-                    <div class="footer-col">
-                        <h4>
-                            Каталог
-                        </h4>
-                        <ul>
-                            <li>
-                                <a href="#products">
-                                    Котлы
-                                </a>
-                            </li>
-                            <li>
-                                <a href="#products">
-                                    Колонки
-                                </a>
-                            </li>
-                            <li>
-                                <a href="#products">
-                                    Плиты
-                                </a>
-                            </li>
-                            <li>
-                                <a href="#products">
-                                    Автоматика
-                                </a>
-                            </li>
-                            <li>
-                                <a href="#products">
-                                    Запчасти
-                                </a>
-                            </li>
-                        </ul>
-                    </div>
-                    <div class="footer-col">
-                        <h4>
-                            Навигация
-                        </h4>
-                        <ul>
-                            <li>
-                                <a href="#about">
-                                    О компании
-                                </a>
-                            </li>
-                            <li>
-                                <a href="#history">
-                                    История компании
-                                </a>
-                            </li>
-                            <li>
-                                <a href="#services">
-                                    Услуги и работы
-                                </a>
-                            </li>
-                            <li>
-                                <a href="#projects">
-                                    Выполненные проекты
-                                </a>
-                            </li>
-                            <li>
-                                <a href="#form">
-                                    Подбор оборудования
-                                </a>
-                            </li>
-                            <li>
-                                <a href="#reviews">
-                                    Отзывы клиентов
-                                </a>
-                            </li>
-                            <li>
-                                <a href="#faq">
-                                    Частые вопросы
-                                </a>
-                            </li>
-                            <li>
-                                <a href="#documents">
-                                    Документы и лицензии
-                                </a>
-                            </li>
-                        </ul>
-                    </div>
-                    <div class="footer-col footer-contacts">
-                        <h4>
-                            Контакты
-                        </h4>
-                        <p>
-                            +7 (921) 000-00-00
-                        </p>
-                        <p>
-                            info@gazproekt35.ru
-                        </p>
-                        <p>
-                            г. Вологда, ул. Зосимовская, 15
-                        </p>
+                    <p>Производство газового оборудования</p>
+                    <div class="social-links">
+                        <a class="social-link vk" href="#"><img alt="" src="./images/vk.png"/></a>
+                        <a class="social-link tg" href="#"><img alt="" src="./images/max.png"/></a>
                     </div>
                 </div>
-                <div class="footer-bottom">
-                    © 2026 ООО «ГазПроект». Все права защищены.
-                    <br/>
-                    <a href="privacy.html">
-                        Политика обработки персональных данных
-                    </a>
-                    ·
-                    <a href="consent.html">
-                        Согласие на обработку персональных данных
-                    </a>
-                    ·
-                    <a href="./distribution.html">
-                        Согласие на распространение персональных данных
-                    </a>
-                    ·
-                    <a href="admin.html">
-                        Вход для администратора
-                    </a>
+                <!-- 2. Документы -->
+                <div class="footer-col">
+                    <h4>Документы</h4>
+                    <ul>
+                        <li><a href="https://baxi.ru/" rel="noopener" target="_blank">Документация BAXI</a></li>
+                        <li><a href="https://vaillant.tech/catalog/instruktsii" rel="noopener" target="_blank">Документация Vaillant</a></li>
+                        <li><a href="https://darina.su/documents/" rel="noopener" target="_blank">Инструкции DARINA</a></li>
+                        <li><a href="https://greta.ua/service/instructions.html" rel="noopener" target="_blank">Инструкции GRETA</a></li>
+                        <li><a href="index.html#documents">Все документы</a></li>
+                    </ul>
+                </div>
+                <!-- 3. Каталог -->
+                <div class="footer-col">
+                    <h4>Каталог</h4>
+                    <ul>
+                        <li><a href="#products">Котлы</a></li>
+                        <li><a href="#products">Колонки</a></li>
+                        <li><a href="#products">Плиты</a></li>
+                        <li><a href="#products">Автоматика</a></li>
+                        <li><a href="#products">Запчасти</a></li>
+                    </ul>
+                </div>
+                <!-- 4. НАВИГАЦИЯ -->
+                <div class="footer-col">
+                    <h4>Навигация</h4>
+                    <ul>
+                        <li><a href="#about">О компании</a></li>
+                        <li><a href="#history">История компании</a></li>
+                        <li><a href="#services">Услуги и работы</a></li>
+                        <li><a href="#projects">Выполненные проекты</a></li>
+                        <li><a href="#form">Подбор оборудования</a></li>
+                        <li><a href="#reviews">Отзывы клиентов</a></li>
+                        <li><a href="#faq">Частые вопросы</a></li>
+                        <li><a href="#documents">Документы и лицензии</a></li>
+                    </ul>
+                </div>
+                <!-- 5. Контакты -->
+                <div class="footer-col footer-contacts">
+                    <h4>Контакты</h4>
+                    <p>+7 (921) 000-00-00</p>
+                    <p>info@gazproekt35.ru</p>
+                    <p>г. Вологда, ул. Зосимовская, 15</p>
                 </div>
             </div>
-        </footer>
-        <button class="scroll-top" id="scrollTop" onclick="window.scrollTo({top:0,behavior:'smooth'})">
-            <svg fill="none" stroke="white" stroke-linecap="round" stroke-width="2.5" viewbox="0 0 24 24">
-                <path d="M12 19V5M5 12l7-7 7 7">
-                </path>
-            </svg>
-        </button>
-        <div class="modal" id="modal" onclick="closeModal(event)">
-            <div class="modal-content">
-                <button class="modal-close" onclick="document.getElementById('modal').classList.remove('show')">
-                    ×
-                </button>
-                <div id="modalBody">
-                </div>
+            <div class="footer-bottom">
+                © 2026 ООО «ГазПроект». Все права защищены.
+                <br/>
+                <a href="privacy.html">Политика обработки персональных данных</a>
+                ·
+                <a href="consent.html">Согласие на обработку персональных данных</a>
+                ·
+                <a href="./distribution.html">Согласие на распространение персональных данных</a>
+                ·
+                <a href="admin.html">Вход для администратора</a>
             </div>
         </div>
-        <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2">
-        </script>
-        <script src="config.js">
-        </script>
-        <script src="app.js">
-        </script>
-        <script src="script.js">
-        </script>
-    </body>
+    </footer>
+
+    <!-- ================= SCROLL TO TOP ================= -->
+    <button class="scroll-top" id="scrollTop" onclick="window.scrollTo({top:0,behavior:'smooth'})">
+        <svg fill="none" stroke="white" stroke-linecap="round" stroke-width="2.5" viewbox="0 0 24 24">
+            <path d="M12 19V5M5 12l7-7 7 7"></path>
+        </svg>
+    </button>
+
+    <!-- ================= MODAL ================= -->
+    <div class="modal" id="modal" onclick="closeModal(event)">
+        <div class="modal-content">
+            <button class="modal-close" onclick="document.getElementById('modal').classList.remove('show')">×</button>
+            <div id="modalBody"></div>
+        </div>
+    </div>
+
+    <!-- ================= SCRIPTS ================= -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="config.js"></script>
+    <script src="app.js"></script>
+    <script src="script.js"></script>
+</body>
 </html>
